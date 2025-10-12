@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Populate Firestore Data</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1a1a1a; color: #fff; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #2d5a2d; border: 1px solid #4a9; }
+        .error { background: #5a2d2d; border: 1px solid #a44; }
+        .warning { background: #5a5a2d; border: 1px solid #aa4; }
+        button { padding: 10px 20px; background: #0066cc; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #0055aa; }
+        button:disabled { background: #666; cursor: not-allowed; }
+        .loading { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        pre { background: #333; padding: 15px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Firestore Data Population</h1>
+        <p>This script will populate your Firestore database with the portfolio data.</p>
+        
+        <div id="status"></div>
+        
+        <div>
+            <button onclick="populateAllData()" id="populateBtn">
+                Populate All Collections
+            </button>
+            <button onclick="clearAllData()" id="clearBtn">
+                Clear All Data
+            </button>
+            <button onclick="testConnection()" id="testBtn">
+                Test Connection
+            </button>
+        </div>
+
+        <div>
+            <h3>Data Preview:</h3>
+            <details>
+                <summary>About Me Data</summary>
+                <pre id="aboutPreview"></pre>
+            </details>
+            <details>
+                <summary>Skills Data</summary>
+                <pre id="skillsPreview"></pre>
+            </details>
+            <details>
+                <summary>Experience Data</summary>
+                <pre id="experiencePreview"></pre>
+            </details>
+            <details>
+                <summary>Projects Data</summary>
+                <pre id="projectsPreview"></pre>
+            </details>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, setDoc, doc, getDocs, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC9zMHKx8SIhragkDckDL7cz-1O-3mBYkk",
+            authDomain: "portfolio-1b5ff.firebaseapp.com",
+            projectId: "portfolio-1b5ff",
+            storageBucket: "portfolio-1b5ff.firebasestorage.app",
+            messagingSenderId: "1050461203655",
+            appId: "1:1050461203655:web:036958618adeb19a8522e2",
+            measurementId: "G-2QTXTK2S5V"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Portfolio data
+        const portfolioData = {
+            aboutMe: {
+                name: "Kalash",
+                role: "B.Tech IT Student / Full-Stack Developer",
+                intro: "Hi, I'm Kalash — I build experiences that blend logic with creativity.",
+                introText: "Hi, I'm Kalash — I build experiences that blend logic with creativity.",
+                glowWords: ["Kalash", "experiences", "logic", "creativity"],
+                description: "Final year B.Tech IT student with experience in full-stack development, interactive web animations, and problem-solving. I create dynamic, interactive, and visually engaging web experiences.",
+                avatar: "https://4kwallpapers.com/images/walls/thumbs_3t/18349.jpg",
+                contact: {
+                    email: "krishagni66@gmail.com",
+                    linkedin: "https://linkedin.com/in/kalashagnihotri",
+                    github: "https://github.com/kalashagnihotri"
+                },
+                ctaButtons: [
+                    {
+                        text: "View My Work",
+                        variant: "primary",
+                        size: "lg",
+                        scrollTarget: "projects",
+                        action: "scroll",
+                        ariaLabel: "Navigate to projects section"
+                    },
+                    {
+                        text: "Contact Me",
+                        variant: "outline", 
+                        size: "lg",
+                        scrollTarget: "contact",
+                        action: "scroll",
+                        ariaLabel: "Navigate to contact section"
+                    }
+                ],
+                timeline: [
+                    {
+                        year: "2021",
+                        title: "Started B.Tech IT",
+                        description: "Beginning my journey in Information Technology",
+                        icon: "🎓"
+                    },
+                    {
+                        year: "2023", 
+                        title: "Full-Stack Development",
+                        description: "Mastered React, Node.js, and modern web technologies",
+                        icon: "💻"
+                    },
+                    {
+                        year: "2024",
+                        title: "Creative Developer",
+                        description: "Blending code with creativity for interactive experiences",
+                        icon: "🚀"
+                    }
+                ]
+            },
+
+            skills: [
+                { name: "React", category: "Frontend", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+                { name: "Node.js", category: "Backend", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+                { name: "MongoDB", category: "Database", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
+                { name: "TailwindCSS", category: "Frontend", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg" },
+                { name: "GSAP", category: "Animation", icon: "https://greensock.com/uploads/monthly_2020_03/tweenmax.png.cf27b5268ea41509be9e4af3ddea850c.png" },
+                { name: "Three.js", category: "3D / Visualization", icon: "https://threejs.org/files/favicon.ico" },
+                { name: "JavaScript", category: "Programming Language", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" }
+            ],
+
+            experience: [
+                {
+                    role: "Node.js Intern",
+                    company: "Virtual Internship", 
+                    duration: "June 2025 - August 2025",
+                    description: "Selected among 6000 candidates. Built backend APIs and implemented efficient database schemas.",
+                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=100&h=100&fit=crop"
+                },
+                {
+                    role: "Frontend Developer Intern",
+                    company: "Tech Startup",
+                    duration: "Jan 2025 - May 2025", 
+                    description: "Developed responsive UI components using React and TailwindCSS. Collaborated with backend team on API integration.",
+                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=100&h=100&fit=crop"
+                },
+                {
+                    role: "Freelance Web Developer", 
+                    company: "Self-Employed",
+                    duration: "2024 - Present",
+                    description: "Built interactive websites for clients, optimized performance, and implemented animations using GSAP and Three.js.",
+                    logo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=100&h=100&fit=crop"
+                }
+            ],
+
+            projects: [
+                {
+                    title: "Blog Platform",
+                    description: "Full-stack blogging platform built with React, Node.js, and MongoDB.",
+                    techStack: ["React", "Node.js", "MongoDB", "TailwindCSS"],
+                    images: [
+                        "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=400&fit=crop",
+                        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop"
+                    ],
+                    liveLink: "https://example-blog-platform.com",
+                    githubLink: "https://github.com/krish/blog-platform"
+                },
+                {
+                    title: "Portfolio Website", 
+                    description: "Interactive, dynamic portfolio showcasing projects, skills, and experience.",
+                    techStack: ["React", "GSAP", "Three.js", "Firebase"],
+                    images: [
+                        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+                        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop"
+                    ],
+                    liveLink: "https://krish-portfolio.com",
+                    githubLink: "https://github.com/krish/portfolio"
+                },
+                {
+                    title: "E-commerce Store",
+                    description: "Full-stack e-commerce application with cart, checkout, and admin panel.",
+                    techStack: ["React", "Node.js", "MongoDB", "Stripe API"],
+                    images: [
+                        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+                        "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop"
+                    ],
+                    liveLink: "https://example-ecommerce-store.com",
+                    githubLink: "https://github.com/krish/ecommerce-store"
+                }
+            ]
+        };
+
+        // Display data previews
+        document.getElementById('aboutPreview').textContent = JSON.stringify(portfolioData.aboutMe, null, 2);
+        document.getElementById('skillsPreview').textContent = JSON.stringify(portfolioData.skills, null, 2);
+        document.getElementById('experiencePreview').textContent = JSON.stringify(portfolioData.experience, null, 2);
+        document.getElementById('projectsPreview').textContent = JSON.stringify(portfolioData.projects, null, 2);
+
+        // Helper functions
+        function showStatus(message, type = 'success') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        function disableButtons(disabled = true) {
+            ['populateBtn', 'clearBtn', 'testBtn'].forEach(id => {
+                document.getElementById(id).disabled = disabled;
+                if (disabled) {
+                    document.getElementById(id).classList.add('loading');
+                } else {
+                    document.getElementById(id).classList.remove('loading');
+                }
+            });
+        }
+
+        // Test Firebase connection
+        window.testConnection = async function() {
+            disableButtons(true);
+            showStatus('Testing Firebase connection...', 'warning');
+
+            try {
+                const testCollection = collection(db, 'aboutMe');
+                const snapshot = await getDocs(testCollection);
+                showStatus(`✅ Connected successfully! Found ${snapshot.size} documents in aboutMe collection.`, 'success');
+            } catch (error) {
+                showStatus(`❌ Connection failed: ${error.message}`, 'error');
+            } finally {
+                disableButtons(false);
+            }
+        };
+
+        // Clear all data
+        window.clearAllData = async function() {
+            if (!confirm('Are you sure you want to delete all data?')) return;
+            
+            disableButtons(true);
+            showStatus('Clearing all collections...', 'warning');
+
+            try {
+                const collections = ['aboutMe', 'skills', 'experience', 'projects'];
+                
+                for (const collectionName of collections) {
+                    const querySnapshot = await getDocs(collection(db, collectionName));
+                    const deletePromises = querySnapshot.docs.map(doc => deleteDoc(doc.ref));
+                    await Promise.all(deletePromises);
+                    console.log(`Cleared ${collectionName}: ${deletePromises.length} documents deleted`);
+                }
+
+                showStatus('✅ All collections cleared successfully!', 'success');
+            } catch (error) {
+                showStatus(`❌ Error clearing data: ${error.message}`, 'error');
+            } finally {
+                disableButtons(false);
+            }
+        };
+
+        // Populate all data
+        window.populateAllData = async function() {
+            disableButtons(true);
+            showStatus('Populating Firestore with portfolio data...', 'warning');
+
+            try {
+                // 1. About Me (single document with specific ID)
+                showStatus('📝 Adding About Me data...', 'warning');
+                await setDoc(doc(db, 'aboutMe', 'profile'), portfolioData.aboutMe);
+
+                // 2. Skills (multiple documents)
+                showStatus('🛠️ Adding Skills data...', 'warning');
+                for (const skill of portfolioData.skills) {
+                    await addDoc(collection(db, 'skills'), skill);
+                }
+
+                // 3. Experience (multiple documents) 
+                showStatus('💼 Adding Experience data...', 'warning');
+                for (const exp of portfolioData.experience) {
+                    await addDoc(collection(db, 'experience'), exp);
+                }
+
+                // 4. Projects (multiple documents)
+                showStatus('🚀 Adding Projects data...', 'warning');
+                for (const project of portfolioData.projects) {
+                    await addDoc(collection(db, 'projects'), project);
+                }
+
+                showStatus(`
+                    ✅ All data populated successfully!<br>
+                    • About Me: 1 document<br>
+                    • Skills: ${portfolioData.skills.length} documents<br> 
+                    • Experience: ${portfolioData.experience.length} documents<br>
+                    • Projects: ${portfolioData.projects.length} documents<br>
+                    <br>
+                    Your portfolio should now load with real data!
+                `, 'success');
+
+            } catch (error) {
+                showStatus(`❌ Error populating data: ${error.message}`, 'error');
+            } finally {
+                disableButtons(false);
+            }
+        };
+
+        // Test connection on load
+        window.addEventListener('load', () => {
+            setTimeout(testConnection, 1000);
+        });
+    </script>
+</body>
+</html>

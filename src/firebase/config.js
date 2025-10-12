@@ -48,14 +48,16 @@ if (import.meta.env.PROD && typeof window !== 'undefined') {
   analytics = getAnalytics(app);
 }
 
-// Connect to Firestore emulator in development (optional)
-if (import.meta.env.DEV && !import.meta.env.VITE_USE_FIREBASE_PROD) {
+// Connect to Firestore emulator in development (only if explicitly enabled)
+if (import.meta.env.DEV && import.meta.env.VITE_USE_FIRESTORE_EMULATOR === 'true') {
   try {
     connectFirestoreEmulator(db, 'localhost', 8080);
     console.log('Connected to Firestore emulator');
   } catch (error) {
     console.log('Firestore emulator connection failed, using production:', error.message);
   }
+} else {
+  console.log('Using production Firestore database');
 }
 
 // Export Firebase services

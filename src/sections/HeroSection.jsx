@@ -47,33 +47,32 @@ const HeroSection = ({
     error: aboutMeError 
   } = useFetchCollection(COLLECTIONS.ABOUT_ME, { enabled: !heroData });
   
-  // Process hero content
+  // Process hero content - STRICT Firestore dependency
   const heroContent = React.useMemo(() => {
     if (heroData) return heroData;
     
     if (aboutMeData && aboutMeData.length > 0) {
-      const aboutMe = aboutMeData[0]; // Get first document
+      // Look for 'profile' document or use first available
+      const profileDoc = aboutMeData.find(doc => doc.id === 'profile') || aboutMeData[0];
+      
       return {
-        introText: aboutMe.introText || "Hi, I'm Krish — I build experiences that blend logic with creativity.",
-        glowWords: aboutMe.glowWords || ['Krish', 'experiences', 'logic', 'creativity'],
-        ctaButtons: aboutMe.ctaButtons || [],
-        avatar: aboutMe.avatar || null,
-        subtitle: aboutMe.subtitle || null
+        introText: profileDoc.introText || profileDoc.intro,
+        glowWords: profileDoc.glowWords,
+        ctaButtons: profileDoc.ctaButtons || [],
+        avatar: profileDoc.avatar,
+        subtitle: profileDoc.subtitle
       };
     }
     
-    // Fallback content
-    return {
-      introText: "Hi, I'm Krish — I build experiences that blend logic with creativity.",
-      glowWords: ['Krish', 'experiences', 'logic', 'creativity'],
-      ctaButtons: [],
-      avatar: null,
-      subtitle: null
-    };
+    // NO FALLBACK - Require Firestore data
+    return null;
   }, [heroData, aboutMeData]);
   
-  // GSAP animations on mount
+  // GSAP animations - only run when heroContent is available
   useEffect(() => {
+    // Don't animate if no content is loaded or refs are null
+    if (!heroContent || !textLayerRef.current || !shapesLayerRef.current) return;
+
     const ctx = gsap.context(() => {
       // Initial states
       gsap.set([textLayerRef.current, shapesLayerRef.current], {
@@ -104,7 +103,7 @@ const HeroSection = ({
     }, heroRef);
     
     return () => ctx.revert();
-  }, []);
+  }, [heroContent]);
   
   // ScrollTrigger for scroll hint
   useEffect(() => {
@@ -135,6 +134,47 @@ const HeroSection = ({
       console.warn('Failed to load hero content from Firestore:', aboutMeError.message);
     }
   }, [aboutMeError]);
+
+  // Show error state if no hero content available
+  if (!aboutMeLoading && !heroContent) {
+    return (
+      <Section 
+        id="hero"
+        fullHeight={true}
+        className="relative overflow-hidden flex items-center justify-center"
+      >
+        <Container className="relative z-10 h-full">
+          <div className="h-full flex items-center justify-center text-center">
+            <div className="space-y-4">
+              <h1 className="text-2xl font-bold text-red-500 dark:text-red-400">
+                Hero Content Missing
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400">
+                Unable to load hero content from Firestore. Please ensure the 'aboutMe' collection contains profile data.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+    );
+  }
+
+  // Show loading state
+  if (aboutMeLoading || !heroContent) {
+    return (
+      <Section 
+        id="hero"
+        fullHeight={true}
+        className="relative overflow-hidden flex items-center justify-center"
+      >
+        <Container className="relative z-10 h-full">
+          <div className="h-full flex items-center justify-center">
+            <div className="animate-pulse text-gray-400">Loading hero content...</div>
+          </div>
+        </Container>
+      </Section>
+    );
+  }
 
   return (
     <Section 
@@ -178,7 +218,7 @@ const HeroSection = ({
                 ">
                   <img 
                     src={heroContent.avatar}
-                    alt="Krish's avatar"
+                    alt={`${heroContent.name || 'Profile'} avatar`}
                     className="w-full h-full object-cover"
                     loading="eager"
                   />

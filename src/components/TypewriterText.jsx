@@ -19,8 +19,8 @@ import { useTheme } from '../context/ThemeContext';
  * @param {boolean} loop - Whether to loop the animation
  */
 const TypewriterText = ({ 
-  text = "Hi, I'm Krish — I build experiences that blend logic with creativity.",
-  glowWords = ['Krish', 'experiences', 'logic', 'creativity'],
+  text,
+  glowWords = [],
   speed = 80,
   className = '',
   onComplete,

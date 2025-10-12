@@ -9,9 +9,11 @@
 import React from 'react';
 import Layout, { Container, Section } from './components/Layout';
 import { Button, Card, Loader } from './components';
-import { HeroSection } from './sections';
+import { HeroSection, AboutSection } from './sections';
 import { useFetchCollection } from './hooks/useFetchCollection';
 import { COLLECTIONS } from './firebase/config';
+import AppErrorBoundary from './components/AppErrorBoundary';
+import FirebaseTest from './components/FirebaseTest';
 
 const DemoContent = () => {
   // Test Firebase data fetching
@@ -116,14 +118,20 @@ const DemoFooter = () => (
 
 function App() {
   return (
-    <Layout>
-      {/* Hero Section with 3D animations and dynamic content */}
-      <HeroSection />
-      
-      {/* Demo sections for development */}
-      <DemoContent />
-      <DemoFooter />
-    </Layout>
+    <AppErrorBoundary>
+      <FirebaseTest />
+      <Layout>
+        {/* Hero Section with 3D animations and dynamic content */}
+        <HeroSection />
+        
+        {/* About Section with scroll storytelling and dynamic content */}
+        <AboutSection />
+        
+        {/* Demo sections for development */}
+        <DemoContent />
+        <DemoFooter />
+      </Layout>
+    </AppErrorBoundary>
   );
 }
 

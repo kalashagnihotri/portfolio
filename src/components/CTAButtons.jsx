@@ -26,27 +26,8 @@ const CTAButtons = ({
 }) => {
   const { isDark } = useTheme();
   
-  // Default button configuration
-  const defaultButtons = [
-    {
-      text: 'See My Work',
-      variant: 'primary',
-      size: 'lg',
-      scrollTarget: 'projects',
-      action: 'scroll',
-      ariaLabel: 'Navigate to projects section'
-    },
-    {
-      text: 'Contact Me',
-      variant: 'outline',
-      size: 'lg',
-      scrollTarget: 'contact',
-      action: 'scroll',
-      ariaLabel: 'Navigate to contact section'
-    }
-  ];
-  
-  const buttonsToRender = buttons.length > 0 ? buttons : defaultButtons;
+  // NO default buttons - require props from Firestore
+  const buttonsToRender = buttons;
   
   // Handle button actions
   const handleButtonClick = (button) => {
@@ -88,6 +69,11 @@ const CTAButtons = ({
     lg: 'gap-6 sm:gap-8'
   };
   
+  // Don't render if no buttons provided
+  if (!buttonsToRender || buttonsToRender.length === 0) {
+    return null;
+  }
+
   return (
     <div 
       className={`
