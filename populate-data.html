@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Data Population</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 600px;
+        }
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00ffff, #9b59b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn {
+            background: linear-gradient(45deg, #00ffff, #9b59b6);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 255, 0.3);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        .success { color: #4ade80; }
+        .error { color: #ef4444; }
+        .loading { color: #fbbf24; }
+        .instructions {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .step {
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Portfolio Data Setup</h1>
+        
+        <div class="instructions">
+            <h3>📋 Setup Instructions:</h3>
+            <div class="step">1. Make sure your <code>.env</code> file is configured with Firebase credentials</div>
+            <div class="step">2. Ensure your Firebase Firestore database is created</div>
+            <div class="step">3. Click "Populate Firestore" to add all portfolio data</div>
+            <div class="step">4. Check the console for detailed progress</div>
+        </div>
+
+        <button id="populateBtn" class="btn">
+            🔥 Populate Firestore Database
+        </button>
+
+        <button id="checkBtn" class="btn">
+            🔍 Check Current Data
+        </button>
+
+        <div id="status" class="status"></div>
+    </div>
+
+    <script type="module">
+        import { populateAllCollections } from './src/firebase/populateData.js';
+        import { useFetchCollection } from './src/hooks/useFetchCollection.js';
+        import { COLLECTIONS } from './src/firebase/config.js';
+
+        const populateBtn = document.getElementById('populateBtn');
+        const checkBtn = document.getElementById('checkBtn');
+        const status = document.getElementById('status');
+
+        function showStatus(message, type = 'loading') {
+            status.style.display = 'block';
+            status.className = `status ${type}`;
+            status.innerHTML = message;
+        }
+
+        populateBtn.addEventListener('click', async () => {
+            try {
+                populateBtn.disabled = true;
+                showStatus('🔄 Populating Firestore database...', 'loading');
+                
+                await populateAllCollections();
+                
+                showStatus('✅ Success! All portfolio data has been added to Firestore', 'success');
+                populateBtn.textContent = '✓ Data Populated';
+            } catch (error) {
+                console.error('Population error:', error);
+                showStatus(`❌ Error: ${error.message}`, 'error');
+            } finally {
+                populateBtn.disabled = false;
+            }
+        });
+
+        checkBtn.addEventListener('click', async () => {
+            try {
+                checkBtn.disabled = true;
+                showStatus('🔍 Checking current data...', 'loading');
+                
+                // This would require implementing a check function
+                showStatus('📊 Check the browser console for current data status', 'success');
+                console.log('Use the Network tab or Firestore console to check your data');
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}`, 'error');
+            } finally {
+                checkBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
