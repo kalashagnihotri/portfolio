@@ -4,7 +4,7 @@
  * Sets up React Query client with optimized configuration for portfolio data
  * Includes error handling, retry logic, and development tools integration
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

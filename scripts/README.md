@@ -312,7 +312,47 @@ service cloud.firestore {
 }
 ```
 
-## 📚 Next Steps
+## � Privacy & Data Security
+
+### Personal Data Protection
+
+Your real portfolio data is kept private using `.gitignore`:
+
+**Files in Repository:**
+- ✅ `seedData.example.ts` - Template with placeholder data (committed)
+- ❌ `seedData.ts` - Your actual data (gitignored, NOT committed)
+
+**Setup Instructions:**
+
+1. **Copy the example file:**
+   ```bash
+   cp seedData.example.ts seedData.ts
+   ```
+
+2. **Edit `seedData.ts` with your real information:**
+   - Personal details (name, email, phone)
+   - Real project data and images
+   - Actual work experience
+   - Social media links
+   - Resume/CV links
+
+3. **Never commit `seedData.ts`** - It's automatically ignored by Git
+
+**What's Protected:**
+- Email addresses
+- Phone numbers
+- Personal photos
+- Company details
+- Resume links
+- Private project information
+
+**Best Practices:**
+- Keep a backup of `seedData.ts` in a secure location
+- Use environment variables for sensitive API keys
+- Update `seedData.example.ts` if you add new fields
+- Review `.gitignore` to ensure personal data is excluded
+
+## �📚 Next Steps
 
 After seeding:
 

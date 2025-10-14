@@ -1,4 +1,4 @@
-# Krish's Portfolio - Base Structure
+# Kalash's Portfolio - Base Structure
 
 A modern, dynamic portfolio website built with React, Firebase, and TailwindCSS featuring advanced animations and dual theming.
 
@@ -213,8 +213,8 @@ See [`src/hooks/animations/README.md`](src/hooks/animations/README.md) for full 
 ```jsx
 // TypewriterText with neon glow
 <TypewriterText 
-  text="Hi, I'm Krish — I build experiences that blend logic with creativity."
-  glowWords={['Krish', 'experiences', 'logic', 'creativity']}
+  text="Hi, I'm Kalash — I build experiences that blend logic with creativity."
+  glowWords={['Kalash', 'experiences', 'logic', 'creativity']}
   speed={80}
 />
 

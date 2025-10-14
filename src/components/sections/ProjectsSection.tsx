@@ -87,13 +87,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ className }) =
       id="projects"
       ref={sectionRef}
       className={cn(
-        'relative min-h-screen py-20 bg-gradient-to-b from-gray-800 via-gray-900 to-black',
+        'relative min-h-screen py-20 bg-transparent',
         className
       )}
     >
-      {/* Animated background grid */}
-      <div className="absolute inset-0 bg-grid-cyan/[0.03] bg-grid" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/50" />
+      {/* Removed background elements for clear galaxy view */}
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -150,56 +148,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ className }) =
 
             {/* All Projects */}
             <div className="mb-12">
-              <h3 className="text-3xl font-bold text-white mb-8 text-center">All Projects</h3>
               <ProjectShowcase 
                 projects={allProjects || []}
               />
             </div>
 
-            {/* Statistics */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
-              <div className="text-center bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <div className="text-3xl font-bold text-cyan-400 mb-2">
-                  {allProjects.length}+
-                </div>
-                <div className="text-gray-400">Projects Built</div>
-              </div>
-              <div className="text-center bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <div className="text-3xl font-bold text-purple-400 mb-2">
-                  {new Set((allProjects || []).flatMap((p: any) => p.techStack || [])).size}+
-                </div>
-                <div className="text-gray-400">Technologies</div>
-              </div>
-              <div className="text-center bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <div className="text-3xl font-bold text-pink-400 mb-2">
-                  {featuredProjects?.length || 0}
-                </div>
-                <div className="text-gray-400">Featured</div>
-              </div>
-              <div className="text-center bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <div className="text-3xl font-bold text-green-400 mb-2">
-                  {(allProjects || []).filter((p: any) => p.status === 'completed').length}
-                </div>
-                <div className="text-gray-400">Completed</div>
-              </div>
-            </div>
-
             {/* Call to Action */}
             <div className="text-center mt-16">
-              <div className="inline-flex items-center gap-4">
-                <button
-                  onClick={() => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-cyan-500/25"
-                >
-                  View Experience
-                </button>
-                <button
-                  onClick={() => window.open('https://github.com/kalashagnihotri', '_blank')}
-                  className="px-8 py-4 border-2 border-cyan-500 text-cyan-400 font-semibold rounded-lg hover:bg-cyan-500 hover:text-white transition-all duration-300"
-                >
-                  See More on GitHub
-                </button>
-              </div>
+              <button
+                onClick={() => window.open('https://github.com/kalashagnihotri', '_blank')}
+                className="px-8 py-4 border-2 border-cyan-500 text-cyan-400 font-semibold rounded-lg hover:bg-cyan-500 hover:text-white transition-all duration-300"
+              >
+                See More on GitHub
+              </button>
             </div>
           </div>
         ) : (

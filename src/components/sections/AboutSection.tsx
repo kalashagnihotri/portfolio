@@ -36,15 +36,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ className = '' }) =>
   
   // Fallback content if Firestore fails
   const fallbackData = {
-    name: 'Krish',
+    name: 'Kalash',
     role: 'B.Tech IT Student / Full-Stack Developer',
-    intro: "Hi, I'm Krish — I build experiences that blend logic with creativity.",
+    intro: "Hi, I'm Kalash — I build experiences that blend logic with creativity.",
     description: "Final year B.Tech IT student with experience in full-stack development, interactive web animations, and problem-solving. I create dynamic, interactive, and visually engaging web experiences.",
     avatar: undefined,
     contact: {
-      email: 'krish@example.com',
-      linkedin: 'https://linkedin.com/in/krish',
-      github: 'https://github.com/krish'
+      email: 'Kalash@example.com',
+      linkedin: 'https://linkedin.com/in/Kalash',
+      github: 'https://github.com/Kalash'
     }
   };
   
@@ -92,31 +92,17 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ className = '' }) =>
         relative w-full min-h-screen
         py-24 md:py-32
         overflow-hidden
-        ${isDark ? 'bg-background-dark' : 'bg-background-light'}
+        bg-transparent
         ${className}
       `}
       aria-label="About section"
     >
-      {/* Animated gradient background */}
+      {/* Subtle gradient overlay only - galaxy shows through */}
       <div 
         className={`
-          absolute inset-0 -z-10
-          ${isDark 
-            ? 'bg-gradient-to-br from-background-dark via-neon-cyan/5 to-electric-purple/5' 
-            : 'bg-gradient-to-br from-background-light via-electric-purple/5 to-neon-cyan/5'
-          }
+          absolute inset-0
+          bg-gradient-to-br from-transparent via-transparent to-transparent
         `}
-        aria-hidden="true"
-      />
-      
-      {/* Cyberpunk neon waves */}
-      <div 
-        className="absolute inset-0 -z-10 opacity-10"
-        style={{
-          background: isDark
-            ? 'radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(155, 89, 182, 0.1) 0%, transparent 50%)'
-            : 'radial-gradient(circle at 20% 50%, rgba(155, 89, 182, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%)'
-        }}
         aria-hidden="true"
       />
       

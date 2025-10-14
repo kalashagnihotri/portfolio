@@ -18,6 +18,9 @@ build/
 .env.test.local
 .env.production.local
 
+# Personal data - keep your real information private
+scripts/seedData.ts
+
 # IDE and editor files
 .vscode/
 .idea/

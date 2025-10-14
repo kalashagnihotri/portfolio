@@ -20,6 +20,7 @@ interface Project {
   title: string;
   description: string;
   technologies: string[];
+  techStack?: string[]; // Legacy support - will be removed once DB is updated
   category: string;
   status: 'completed' | 'in-progress' | 'planning';
   image?: string;
@@ -410,9 +411,9 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
             <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
             <p className="text-gray-300 text-sm mb-4 line-clamp-3">{project.description}</p>
             
-            {/* Technologies */}
+            {/* Technologies - supports both 'technologies' and legacy 'techStack' */}
             <div className="flex flex-wrap gap-2 mb-4">
-              {project.technologies.slice(0, 4).map((tech, index) => (
+              {(project.technologies || project.techStack || []).slice(0, 4).map((tech, index) => (
                 <span
                   key={index}
                   className="px-2 py-1 bg-gray-800 text-white text-xs rounded-md"
@@ -420,9 +421,9 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                   {tech}
                 </span>
               ))}
-              {project.technologies.length > 4 && (
+              {(project.technologies || project.techStack || []).length > 4 && (
                 <span className="px-2 py-1 bg-gray-700 text-gray-300 text-xs rounded-md">
-                  +{project.technologies.length - 4} more
+                  +{(project.technologies || project.techStack || []).length - 4} more
                 </span>
               )}
             </div>
@@ -488,9 +489,6 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
 
   return (
     <div className={`w-full ${className}`}>
-      {/* Project Filter */}
-      <ProjectFilter />
-      
       {/* Projects Grid */}
       <div
         ref={containerRef}
@@ -503,12 +501,6 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
         {sortedProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
-      </div>
-      
-      {/* Projects Count */}
-      <div className="text-center mt-12 text-gray-400">
-        Showing {sortedProjects.length} of {projects.length} projects
-        {activeFilter !== 'All' && ` in ${activeFilter}`}
       </div>
     </div>
   );

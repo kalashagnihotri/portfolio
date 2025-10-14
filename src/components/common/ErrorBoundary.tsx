@@ -4,7 +4,7 @@
  * React Error Boundary for catching and handling component errors
  * Provides fallback UI and error reporting functionality
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';

@@ -4,7 +4,7 @@
  * Functions to fetch and listen to about/personal information data
  * Handles both one-time fetches and real-time updates from Firestore
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { Unsubscribe, FirestoreError } from 'firebase/firestore';

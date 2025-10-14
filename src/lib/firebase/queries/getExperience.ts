@@ -4,7 +4,7 @@
  * Functions to fetch and listen to work experience data from Firestore
  * Handles chronological ordering and employment type filtering
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { Unsubscribe, FirestoreError } from 'firebase/firestore';

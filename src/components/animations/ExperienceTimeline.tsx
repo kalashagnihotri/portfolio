@@ -521,11 +521,6 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
           ))}
         </div>
       </div>
-
-      {/* Experience Count */}
-      <div className="text-center mt-8 text-gray-400">
-        {sortedExperiences.length} professional experiences
-      </div>
     </div>
   );
 };

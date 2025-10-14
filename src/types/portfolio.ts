@@ -62,6 +62,7 @@ export interface Project extends FirebaseDocument {
   description: string;
   longDescription?: string;
   technologies: string[];
+  techStack?: string[]; // LEGACY: Backward compatibility - remove after DB migration
   category: ProjectCategory;
   status: ProjectStatus;
   featured: boolean;

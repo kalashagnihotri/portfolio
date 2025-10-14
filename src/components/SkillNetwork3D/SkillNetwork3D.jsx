@@ -2,7 +2,7 @@
  * SkillNetwork3D Component
  * 
  * 3D interactive skill network visualization using react-force-graph-3d.
- * Central "Krish" node connected to all skill nodes with physics-based layout.
+ * Central "Kalash" node connected to all skill nodes with physics-based layout.
  * 
  * Features:
  * - Dynamic data from Firestore

@@ -5,8 +5,8 @@
  * for react-force-graph-3d.
  * 
  * Returns:
- * - nodes: Array of skill nodes + central "Krish" node
- * - links: Array of connections from Krish to each skill
+ * - nodes: Array of skill nodes + central "Kalash" node
+ * - links: Array of connections from Kalash to each skill
  */
 
 import { useMemo } from 'react';
@@ -36,7 +36,7 @@ export const useSkillData = () => {
       
       // Galaxy-themed spherical distribution
       const nodes = [
-        { id: 'krish', name: 'Krish', val: 12, color: '#ffd700', type: 'central', icon: '👨‍💻', fx: 0, fy: 0, fz: 0 },
+        { id: 'Kalash', name: 'Kalash', val: 12, color: '#ffd700', type: 'central', icon: '👨‍💻', fx: 0, fy: 0, fz: 0 },
         { id: 'react', name: 'React', val: 5, color: '#00ffff', type: 'skill', category: 'Frontend', proficiency: 95, icon: '⚛️', description: 'React 18+ with hooks and modern patterns' },
         { id: 'typescript', name: 'TypeScript', val: 4.5, color: '#00d4ff', type: 'skill', category: 'Frontend', proficiency: 90, icon: '📘', description: 'Type-safe development' },
         { id: 'nodejs', name: 'Node.js', val: 5, color: '#9b59b6', type: 'skill', category: 'Backend', proficiency: 87, icon: '🟢', description: 'REST APIs and microservices' },
@@ -102,8 +102,8 @@ export const useSkillData = () => {
 
     // Central node at origin (galaxy core)
     const centralNode = {
-      id: 'krish',
-      name: 'Krish',
+      id: 'Kalash',
+      name: 'Kalash',
       val: 12,
       color: '#ffd700', // Gold galaxy core
       type: 'central',
@@ -149,7 +149,7 @@ export const useSkillData = () => {
     // Central node to all skills (galaxy core connections)
     skillNodes.forEach(skill => {
       links.push({
-        source: 'krish',
+        source: 'Kalash',
         target: skill.id,
         color: 'rgba(100, 200, 255, 0.15)',
         value: 1,

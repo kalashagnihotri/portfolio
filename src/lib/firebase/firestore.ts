@@ -7,7 +7,7 @@
  * - Real-time listeners with proper cleanup
  * - Comprehensive error logging and fallback handling
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import {

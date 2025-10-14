@@ -68,13 +68,11 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ className 
       id="experience"
       ref={sectionRef}
       className={cn(
-        'relative min-h-screen py-20 bg-gradient-to-b from-black via-gray-900 to-gray-800',
+        'relative min-h-screen py-20 bg-transparent',
         className
       )}
     >
-      {/* Background elements */}
-      <div className="absolute inset-0 bg-grid-purple/[0.02] bg-grid" />
-      <div className="absolute inset-0 bg-gradient-to-r from-purple-900/10 via-transparent to-cyan-900/10" />
+      {/* Removed background elements for clear galaxy view */}
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -135,68 +133,6 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ className 
               experiences={experienceData || []}
               className="max-w-4xl mx-auto"
             />
-
-            {/* Experience Summary Stats */}
-            <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-              <div className="text-center bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <div className="text-4xl font-bold text-purple-400 mb-2">
-                  {experienceData.length}+
-                </div>
-                <div className="text-gray-400">Positions</div>
-                <div className="text-sm text-gray-500 mt-1">Professional roles</div>
-              </div>
-              
-              <div className="text-center bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <div className="text-4xl font-bold text-cyan-400 mb-2">
-                  {new Set(experienceData.flatMap((exp: any) => exp.technologies || [])).size}+
-                </div>
-                <div className="text-gray-400">Technologies</div>
-                <div className="text-sm text-gray-500 mt-1">Tools & frameworks</div>
-              </div>
-              
-              <div className="text-center bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50">
-                <div className="text-4xl font-bold text-blue-400 mb-2">
-                  {experienceData.filter((exp: any) => !exp.endDate).length}
-                </div>
-                <div className="text-gray-400">Current</div>
-                <div className="text-sm text-gray-500 mt-1">Active roles</div>
-              </div>
-            </div>
-
-            {/* Skills gained section */}
-            <div className="mt-16 bg-gradient-to-br from-purple-900/20 to-cyan-900/20 rounded-2xl p-8 border border-purple-500/30">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center">
-                Key Skills Developed
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-                {Array.from(new Set(experienceData.flatMap((exp: any) => exp.technologies || []))).map((tech: any) => (
-                  <div
-                    key={tech}
-                    className="bg-gray-800/50 backdrop-blur-sm border border-gray-600/50 rounded-lg p-3 text-center hover:scale-105 transition-transform duration-300 hover:border-purple-500/50"
-                  >
-                    <span className="text-white font-medium text-sm">{tech}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Call to Action */}
-            <div className="text-center mt-16">
-              <div className="inline-flex items-center gap-4">
-                <button
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="px-8 py-4 bg-gradient-to-r from-purple-500 to-cyan-600 text-white font-semibold rounded-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
-                >
-                  Let's Work Together
-                </button>
-                <button
-                  onClick={() => window.open('https://linkedin.com/in/kalashagnihotri', '_blank')}
-                  className="px-8 py-4 border-2 border-purple-500 text-purple-400 font-semibold rounded-lg hover:bg-purple-500 hover:text-white transition-all duration-300"
-                >
-                  View LinkedIn
-                </button>
-              </div>
-            </div>
           </div>
         ) : (
           // Empty state

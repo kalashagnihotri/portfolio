@@ -4,7 +4,7 @@
  * Custom React hook for fetching and managing skills data with caching and real-time updates
  * Supports filtering by category, featured status, and intelligent caching
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';

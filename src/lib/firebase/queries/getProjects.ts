@@ -4,7 +4,7 @@
  * Functions to fetch and listen to project data from Firestore
  * Supports filtering by category, status, and featured projects
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { Unsubscribe, FirestoreError } from 'firebase/firestore';
@@ -239,8 +239,10 @@ export async function getProjectTechnologies(): Promise<string[]> {
     const projects = await fetchProjectsData();
     
     const allTechnologies = projects.reduce((acc, project) => {
-      if (project.technologies && Array.isArray(project.technologies)) {
-        acc.push(...project.technologies);
+      // Support both 'technologies' and legacy 'techStack'
+      const techs = project.technologies || project.techStack;
+      if (techs && Array.isArray(techs)) {
+        acc.push(...techs);
       }
       return acc;
     }, [] as string[]);
@@ -275,7 +277,9 @@ export async function searchProjects(searchTerm: string): Promise<Project[]> {
       const titleMatch = project.title.toLowerCase().includes(searchTermLower);
       const descMatch = project.description.toLowerCase().includes(searchTermLower);
       const longDescMatch = project.longDescription?.toLowerCase().includes(searchTermLower);
-      const techMatch = project.technologies.some(tech => 
+      // Support both 'technologies' and legacy 'techStack'
+      const techs = project.technologies || project.techStack || [];
+      const techMatch = techs.some(tech => 
         tech.toLowerCase().includes(searchTermLower)
       );
       

@@ -4,7 +4,7 @@
  * Functions to fetch and listen to skills data from Firestore
  * Supports filtering by category, featured status, and ordering options
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { Unsubscribe, FirestoreError } from 'firebase/firestore';

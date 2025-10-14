@@ -4,7 +4,7 @@
  * Custom React hook for fetching and managing experience data with caching and real-time updates
  * Supports filtering by employment type and chronological ordering
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';

@@ -23,7 +23,7 @@ export const createNodeMaterial = (color = '#00ffff', emissiveIntensity = 0.5) =
 };
 
 /**
- * Create the central "Krish" node with gradient glow effect
+ * Create the central "Kalash" node with gradient glow effect
  */
 export const createCentralNodeMaterial = () => {
   // Create a canvas for gradient texture

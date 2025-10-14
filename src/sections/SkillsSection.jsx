@@ -303,7 +303,7 @@ const SkillsSection = ({ className = '' }) => {
           ref={galaxyRef}
           className="relative w-full h-[70vh] md:h-[80vh] max-w-6xl mx-auto"
         >
-          {/* Central Krish Node */}
+          {/* Central Kalash Node */}
           <div className={`
             absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
             w-20 h-20 md:w-24 md:h-24 rounded-full

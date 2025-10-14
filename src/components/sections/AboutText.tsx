@@ -22,9 +22,9 @@ interface AboutTextProps {
  * Storytelling text blocks with scroll animations
  */
 export const AboutText: React.FC<AboutTextProps> = ({
-  name = 'Krish',
+  name = 'Kalash',
   role = 'B.Tech IT Student / Full-Stack Developer',
-  intro = "Hi, I'm Krish — I build experiences that blend logic with creativity.",
+  intro = "Hi, I'm Kalash — I build experiences that blend logic with creativity.",
   description = "Final year B.Tech IT student with experience in full-stack development, interactive web animations, and problem-solving. I create dynamic, interactive, and visually engaging web experiences.",
   className = ''
 }) => {

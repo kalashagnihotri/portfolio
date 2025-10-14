@@ -6,7 +6,7 @@
  * Per hero_section.md specifications
  */
 
-import React, { useRef, Suspense, lazy } from 'react';
+import React, { useRef } from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import { useAboutData } from '@/lib/react-query';
 import { TypewriterText } from '@/components/animations';
@@ -16,9 +16,6 @@ import type { CTAButton } from '@/components/common/CTAButtons';
 import ErrorFallback from '@/components/ErrorFallback';
 import { Loader } from '@/components/common/Loader';
 import type { BaseComponentProps } from '@/types';
-
-// Lazy-load heavy 3D components for performance
-const FloatingShapes = lazy(() => import('@/components/FloatingShapes'));
 
 interface HeroSectionProps extends BaseComponentProps {}
 
@@ -36,13 +33,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className = '' }) => {
   const { data: aboutData, isLoading, error } = useAboutData();
   
   // Fallback content if Firestore fails
-  const fallbackIntro = "Hi, I'm Krish — I build experiences that blend logic with creativity.";
+  const fallbackIntro = "Hi, I'm Kalash — I build experiences that blend logic with creativity.";
   const introText = aboutData?.intro || fallbackIntro;
   const role = aboutData?.role || 'Full-Stack Developer';
   
   // Extract glow words from intro (words to highlight)
   const glowWords = {
-    'Krish': 'cyan',
+    'Kalash': 'cyan',
     'build': 'purple',
     'experiences': 'cyan',
     'logic': 'purple',
@@ -118,42 +115,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ className = '' }) => {
         relative w-full h-screen min-h-[600px]
         flex items-center justify-center
         overflow-hidden
-        ${isDark ? 'bg-background-dark' : 'bg-background-light'}
+        bg-transparent
         ${className}
       `}
       aria-label="Hero section"
     >
-      {/* Background gradient overlay */}
+      {/* Subtle gradient overlay only - galaxy shows through */}
       <div 
         className={`
           absolute inset-0 
-          ${isDark 
-            ? 'bg-gradient-to-br from-neon-cyan/5 via-transparent to-electric-purple/5' 
-            : 'bg-gradient-to-br from-electric-purple/5 via-transparent to-neon-cyan/5'
-          }
+          bg-gradient-to-br from-transparent via-transparent to-transparent
         `}
         aria-hidden="true"
       />
-      
-      {/* 3D Visual Layer (background) */}
-      <div className="absolute inset-0 z-0 opacity-60">
-        <Suspense fallback={
-          <div className="flex items-center justify-center h-full">
-            <Loader variant="neon" size="md" />
-          </div>
-        }>
-          {/* FloatingShapes component already includes Canvas */}
-          <FloatingShapes 
-            shapes={[
-              { type: 'box', position: [-3, 2, 0], color: isDark ? '#00ffff' : '#9b59b6', scale: 1.2 },
-              { type: 'sphere', position: [4, -1, -2], color: isDark ? '#9b59b6' : '#00ffff', scale: 1.5 },
-              { type: 'pyramid', position: [-2, -3, 1], color: isDark ? '#00ffff' : '#9b59b6', scale: 1 },
-              { type: 'octahedron', position: [3, 3, -1], color: isDark ? '#9b59b6' : '#00ffff', scale: 0.8 }
-            ]}
-            showParticles={true}
-          />
-        </Suspense>
-      </div>
       
       {/* Text Layer (foreground) */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">

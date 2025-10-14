@@ -103,16 +103,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ className }) => 
       id="contact"
       ref={sectionRef}
       className={cn(
-        'relative min-h-screen py-20 bg-gradient-to-b from-gray-800 via-black to-gray-900',
+        'relative min-h-screen py-20 bg-transparent',
         className
       )}
     >
-      {/* Background elements */}
-      <div className="absolute inset-0 bg-grid-cyan/[0.02] bg-grid" />
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-      </div>
+      {/* Removed background elements for clear galaxy view */}
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -129,10 +124,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ className }) => 
           <div className="mt-8 h-1 w-32 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto rounded-full"></div>
         </div>
 
-        <div ref={contentRef} className="grid lg:grid-cols-2 gap-16 items-start">
+        <div ref={contentRef} className="grid lg:grid-cols-2 gap-16 items-stretch">
           
           {/* Contact Information */}
-          <div className="space-y-8">
+          <div className="space-y-8 flex flex-col">
             <div>
               <h3 className="text-3xl font-bold text-white mb-8">Let's Connect</h3>
               <p className="text-lg text-gray-400 leading-relaxed mb-8">
@@ -142,7 +137,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ className }) => 
             </div>
 
             {/* Contact Methods */}
-            <div className="space-y-6">
+            <div className="space-y-6 flex-1 flex flex-col justify-center">
               {contactInfo?.email && (
                 <a
                   href={`mailto:${contactInfo.email}`}
@@ -194,21 +189,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ className }) => 
                 </div>
               </a>
             </div>
-
-            {/* Availability Status */}
-            {contactInfo?.availability && (
-              <div className="p-4 bg-green-900/20 border border-green-500/30 rounded-xl">
-                <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                  <div>
-                    <div className="text-green-400 font-semibold">Currently Available</div>
-                    <div className="text-gray-400 text-sm">
-                      {contactInfo.responseTime ? `Responds ${contactInfo.responseTime}` : 'Open to new opportunities'}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Contact Form */}

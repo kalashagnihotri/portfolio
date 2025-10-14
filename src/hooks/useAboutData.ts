@@ -4,7 +4,7 @@
  * Custom React hook for fetching and managing about data with caching and real-time updates
  * Uses React Query for intelligent caching and error handling
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';

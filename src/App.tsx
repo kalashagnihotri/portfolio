@@ -12,11 +12,12 @@ import { QueryProvider } from './components/providers/QueryProvider';
 import { 
   HeroSection, 
   AboutSection,
-  TechStack,
   ProjectsSection, 
   ExperienceSection, 
   ContactSection 
 } from './components/sections';
+import GalaxyBackground from './components/GalaxyBackground';
+import GlobalSkillNetwork from './components/GlobalSkillNetwork';
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
@@ -25,6 +26,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Main App component with comprehensive scroll animations
  */
 const App: React.FC = () => {
+  
   // Initialize global GSAP settings for smooth scroll animations
   useEffect(() => {
     // Configure ScrollTrigger defaults
@@ -79,6 +81,7 @@ const App: React.FC = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
           updateScrollProgress();
+          
           ticking = false;
         });
         ticking = true;
@@ -94,8 +97,14 @@ const App: React.FC = () => {
 
   return (
     <QueryProvider>
-      <div className="min-h-screen bg-gray-900 text-white overflow-x-hidden selection:bg-cyan-400/20 selection:text-cyan-300">
+      <div className="min-h-screen bg-black text-white overflow-x-hidden selection:bg-cyan-400/20 selection:text-cyan-300 relative">
         
+        {/* Galaxy Background - Always visible for clear sections */}
+        <GalaxyBackground />
+        
+        {/* Global Draggable Skill Network */}
+        <GlobalSkillNetwork />
+
         {/* Scroll progress indicator */}
         <div 
           id="scroll-progress"
@@ -103,24 +112,13 @@ const App: React.FC = () => {
         />
 
         {/* Main Portfolio Sections with Scroll Animations */}
-        <main className="relative">
-          <HeroSection className="min-h-screen" />
+        <main className="relative m-0 p-0" style={{ zIndex: 1 }}>
+          <HeroSection />
           <AboutSection />
-          <TechStack />
           <ProjectsSection />
           <ExperienceSection />
           <ContactSection />
         </main>
-
-        {/* Development indicator */}
-        {process.env.NODE_ENV === 'development' && (
-          <div className="fixed bottom-4 right-4 bg-black/80 backdrop-blur-sm rounded-lg p-3 text-xs font-mono z-50 hidden lg:block">
-            <div className="text-cyan-400">🎭 Scroll Animations Active</div>
-            <div className="text-gray-400">GSAP ScrollTrigger: ✓</div>
-            <div className="text-gray-400">6 Sections: ✓</div>
-            <div className="text-purple-400">3D Skills Network: ✓</div>
-          </div>
-        )}
       </div>
     </QueryProvider>
   );

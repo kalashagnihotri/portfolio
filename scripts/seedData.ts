@@ -12,14 +12,14 @@ export const seedData = {
   aboutMe: [
     {
       id: 'main',
-      name: 'Krish Agnihotri',
+      name: 'Kalash Agnihotri',
       title: 'Full-Stack Developer & Creative Technologist',
       bio: "I'm a passionate developer who loves building beautiful, performant web experiences that blend cutting-edge technology with intuitive design. With expertise in React, TypeScript, and modern web frameworks, I create digital solutions that make a real impact.",
       tagline: 'Building experiences that blend logic with creativity',
-      avatar: 'https://via.placeholder.com/400x400', // Replace with your actual image URL
-      email: 'krish@example.com', // Replace with your email
-      location: 'San Francisco, CA',
-      yearsOfExperience: 5,
+      avatar: 'https://4kwallpapers.com/images/walls/thumbs_3t/18349.jpg', // Replace with your actual image URL
+      email: 'Kalashagni66@gmail.com', // Replace with your email
+      location: 'Chandigarh, India',
+      yearsOfExperience: 2,
       
       // Personal interests
       interests: [
@@ -69,7 +69,7 @@ export const seedData = {
         linkedin: 'https://linkedin.com/in/yourusername',
         twitter: 'https://twitter.com/yourusername',
         portfolio: 'https://yourwebsite.com',
-        email: 'mailto:krish@example.com'
+        email: 'mailto:Kalash@example.com'
       },
       
       // Resume/CV
@@ -229,7 +229,7 @@ export const seedData = {
       title: 'E-Commerce Platform',
       description: 'A full-stack e-commerce platform with real-time inventory, payment processing, and advanced product filtering. Built with Next.js, TypeScript, and Stripe integration.',
       longDescription: 'Developed a comprehensive e-commerce solution featuring real-time inventory management, secure payment processing via Stripe, and an advanced product filtering system. Implemented server-side rendering for SEO optimization and achieved 95+ Lighthouse scores across all metrics.',
-      techStack: ['Next.js', 'TypeScript', 'TailwindCSS', 'Stripe', 'PostgreSQL', 'Prisma'],
+      technologies: ['Next.js', 'TypeScript', 'TailwindCSS', 'Stripe', 'PostgreSQL', 'Prisma'],
       imageUrl: 'https://via.placeholder.com/800x600', // Replace with actual image
       thumbnailUrl: 'https://via.placeholder.com/400x300',
       featured: true,
@@ -268,7 +268,7 @@ export const seedData = {
       title: 'Analytics Dashboard',
       description: 'Real-time analytics dashboard with interactive charts, data visualization, and customizable widgets. Features live updates and export capabilities.',
       longDescription: 'Created a powerful analytics dashboard for data visualization and business intelligence. Implemented WebSocket connections for real-time data updates, custom chart components, and a flexible widget system.',
-      techStack: ['React', 'TypeScript', 'D3.js', 'Firebase', 'TailwindCSS', 'Recharts'],
+      technologies: ['React', 'TypeScript', 'D3.js', 'Firebase', 'TailwindCSS', 'Recharts'],
       imageUrl: 'https://via.placeholder.com/800x600',
       thumbnailUrl: 'https://via.placeholder.com/400x300',
       featured: true,
@@ -300,7 +300,7 @@ export const seedData = {
       title: 'Social Media App',
       description: 'Modern social networking platform with real-time messaging, post interactions, and user profiles. Built with React Native for cross-platform support.',
       longDescription: 'Developed a cross-platform social media application using React Native. Features include real-time messaging, post creation with image upload, likes and comments system, and user authentication.',
-      techStack: ['React Native', 'Firebase', 'Redux', 'Node.js', 'Express', 'MongoDB'],
+      technologies: ['React Native', 'Firebase', 'Redux', 'Node.js', 'Express', 'MongoDB'],
       imageUrl: 'https://via.placeholder.com/800x600',
       thumbnailUrl: 'https://via.placeholder.com/400x300',
       featured: true,
@@ -332,7 +332,7 @@ export const seedData = {
       title: 'Portfolio Website',
       description: 'Modern, animated portfolio website with 3D graphics, smooth scroll animations, and dynamic content management via Firestore.',
       longDescription: 'This very website! A showcase of modern web development techniques featuring GSAP animations, Three.js 3D graphics, and a modular animation hook system. Built with performance and accessibility in mind.',
-      techStack: ['React', 'TypeScript', 'GSAP', 'Three.js', 'Firebase', 'TailwindCSS', 'Vite'],
+      technologies: ['React', 'TypeScript', 'GSAP', 'Three.js', 'Firebase', 'TailwindCSS', 'Vite'],
       imageUrl: 'https://via.placeholder.com/800x600',
       thumbnailUrl: 'https://via.placeholder.com/400x300',
       featured: false,
@@ -478,7 +478,7 @@ export const seedData = {
   contact: [
     {
       id: 'main',
-      email: 'krish@example.com',
+      email: 'Kalash@example.com',
       phone: '+1 (555) 123-4567',
       location: 'San Francisco, CA',
       availability: 'Open to opportunities',

@@ -2,7 +2,7 @@
 
 ## Overview
 
-A fully interactive 3D skill network visualization built with `react-force-graph-3d`, Three.js, and GSAP animations. Features a central "Krish" node connected to all skill nodes fetched dynamically from Firestore.
+A fully interactive 3D skill network visualization built with `react-force-graph-3d`, Three.js, and GSAP animations. Features a central "Kalash" node connected to all skill nodes fetched dynamically from Firestore.
 
 ## Architecture
 
@@ -23,7 +23,7 @@ components/SkillNetwork3D/
 ### 🎯 Core Functionality
 - **Dynamic Data**: Skills fetched from Firestore `skills` collection
 - **Physics-Based Layout**: Force-directed graph with natural node distribution
-- **Central Hub**: "Krish" node at origin (0,0,0) with gradient glow effect
+- **Central Hub**: "Kalash" node at origin (0,0,0) with gradient glow effect
 - **Skill Nodes**: Size based on proficiency (3-6 range), color-coded by category
 - **Connection Lines**: White glowing lines connecting all skills to central hub
 
@@ -128,7 +128,7 @@ val: 3 + (proficiency / 100) * 3  // 3-6 range based on proficiency
 ```javascript
 // Nodes
 {
-  id: string,              // Document ID or "krish"
+  id: string,              // Document ID or "Kalash"
   name: string,            // Display name
   val: number,             // Radius size
   color: string,           // Hex color based on category
@@ -137,7 +137,7 @@ val: 3 + (proficiency / 100) * 3  // 3-6 range based on proficiency
 
 // Links
 {
-  source: 'krish',         // Always from central node
+  source: 'Kalash',         // Always from central node
   target: string,          // Skill node ID
   color: 'rgba(255, 255, 255, 0.4)',
   value: 1
@@ -271,7 +271,7 @@ Node colors remain consistent across themes for brand identity.
 
 ## License
 
-Part of Krish's Portfolio - All Rights Reserved
+Part of Kalash's Portfolio - All Rights Reserved
 
 ---
 

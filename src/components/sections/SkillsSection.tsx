@@ -5,7 +5,7 @@
  * Features central hub with skill nodes arranged in category-based orbits.
  * 
  * Features:
- * - Circular orbit layout with central "Krish" hub
+ * - Circular orbit layout with central "Kalash" hub
  * - Category-grouped skill nodes with connections
  * - Firestore integration with fallback data
  * - Responsive (collapses to grid on mobile)
@@ -207,7 +207,7 @@ export const SkillsSection: React.FC = () => {
               )}
             </svg>
 
-            {/* Central Hub - "Krish" */}
+            {/* Central Hub - "Kalash" */}
             <div
               ref={hubRef}
               className={`
@@ -228,7 +228,7 @@ export const SkillsSection: React.FC = () => {
                   : '0 0 30px rgba(0, 150, 150, 0.4), 0 0 60px rgba(100, 50, 130, 0.2)'
               }}
             >
-              Krish
+              Kalash
             </div>
 
             {/* Skill Nodes */}

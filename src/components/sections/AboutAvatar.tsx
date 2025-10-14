@@ -21,7 +21,7 @@ interface AboutAvatarProps {
  */
 export const AboutAvatar: React.FC<AboutAvatarProps> = ({
   avatarUrl,
-  name = 'Krish',
+  name = 'Kalash',
   className = ''
 }) => {
   const { isDark } = useTheme() as { isDark: boolean };

@@ -239,7 +239,7 @@ function NewHeroSection() {
     <section ref={heroRef} className="hero-section">
       <div ref={bgRef} className="hero-bg" />
       <h1 ref={titleRef} style={{ opacity: 0, y: 30 }}>
-        Hi, I'm Krish
+        Hi, I'm Kalash
       </h1>
       <p ref={subtitleRef} style={{ opacity: 0, y: 20 }}>
         Full-stack developer

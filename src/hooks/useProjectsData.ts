@@ -4,7 +4,7 @@
  * Custom React hook for fetching and managing projects data with caching and real-time updates
  * Supports filtering by category, status, featured projects, and search functionality
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';

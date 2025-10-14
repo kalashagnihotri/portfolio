@@ -118,11 +118,15 @@ export const searchProjects = async (searchTerm: string): Promise<Project[]> => 
   
   const lowerSearchTerm = searchTerm.toLowerCase();
   
-  return allProjects.filter(project => 
-    project.title.toLowerCase().includes(lowerSearchTerm) ||
-    project.description.toLowerCase().includes(lowerSearchTerm) ||
-    project.technologies.some(tech => tech.toLowerCase().includes(lowerSearchTerm))
-  );
+  return allProjects.filter(project => {
+    // Support both 'technologies' and legacy 'techStack'
+    const techs = project.technologies || project.techStack || [];
+    return (
+      project.title.toLowerCase().includes(lowerSearchTerm) ||
+      project.description.toLowerCase().includes(lowerSearchTerm) ||
+      techs.some(tech => tech.toLowerCase().includes(lowerSearchTerm))
+    );
+  });
 };
 
 /**
@@ -161,8 +165,9 @@ export const getProjectStats = async (): Promise<{
         stats.featuredCount++;
       }
 
-      // Count technologies
-      project.technologies.forEach(tech => {
+      // Count technologies - support both 'technologies' and legacy 'techStack'
+      const techs = project.technologies || project.techStack || [];
+      techs.forEach(tech => {
         techCounts[tech] = (techCounts[tech] || 0) + 1;
       });
     });

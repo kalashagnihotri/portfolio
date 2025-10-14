@@ -4,7 +4,7 @@
  * Centralized error logging with detailed context and metadata
  * Supports different log levels and error categorization
  * 
- * @author Krish Agnihotri
+ * @author Kalash Agnihotri
  */
 
 import { FirestoreError } from 'firebase/firestore';
