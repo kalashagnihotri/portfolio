@@ -6,9 +6,10 @@
  */
 
 import React from 'react';
-import { ReactQueryProvider } from './lib/react-query';
+import { QueryProvider } from './components/providers/QueryProvider';
 import { Button, Card, Loader } from './components/common';
 import { HeroSection } from './components/sections';
+import { SkillsSection } from './components/sections/SkillsSection';
 
 /**
  * Demo component showing new architecture
@@ -99,12 +100,13 @@ const ArchitectureDemo: React.FC = () => {
  */
 const App: React.FC = () => {
   return (
-    <ReactQueryProvider>
+    <QueryProvider>
       <div className="min-h-screen">
         <ArchitectureDemo />
         <HeroSection className="min-h-screen" />
+        <SkillsSection />
       </div>
-    </ReactQueryProvider>
+    </QueryProvider>
   );
 };
 

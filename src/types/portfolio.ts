@@ -1,11 +1,14 @@
 /**
  * Core data types for portfolio content from Firestore
+ * Enhanced with FirestoreDocument compatibility and validation
  */
 
-export interface FirebaseDocument {
+import { FirestoreDocument } from '@/lib/firebase/firestore';
+
+export interface FirebaseDocument extends FirestoreDocument {
   id: string;
-  createdAt?: Date;
-  updatedAt?: Date;
+  createdAt?: string; // ISO string for Firestore compatibility
+  updatedAt?: string; // ISO string for Firestore compatibility
 }
 
 export interface AboutData extends FirebaseDocument {
