@@ -23,6 +23,11 @@ export { default as AboutText } from './AboutText.jsx';
 export { default as AboutTimeline } from './AboutTimeline.jsx';
 export { default as ContactMini } from './ContactMini.jsx';
 
+// Skills Components
+export { default as SkillNode } from './SkillNode.jsx';
+export { default as SkillTooltip } from './SkillTooltip.jsx';
+export { default as BackgroundGrid } from './BackgroundGrid.jsx';
+
 // Error Handling
 export { default as ErrorFallback } from './ErrorFallback.jsx';
 

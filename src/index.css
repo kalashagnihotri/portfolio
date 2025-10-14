@@ -280,3 +280,8 @@ body {
     animation: none !important;
   }
 }
+
+/* Custom Background Utilities */
+.bg-radial-gradient {
+  background: radial-gradient(circle at center, var(--tw-gradient-stops));
+}
