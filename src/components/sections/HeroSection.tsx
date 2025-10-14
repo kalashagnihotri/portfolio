@@ -1,147 +1,232 @@
 /**
  * Hero Section Component
  * 
- * Main landing section with 3D animations, typewriter effect, and CTAs
- * Features full-screen layout, responsive design, and dynamic content from Firestore
+ * Full-screen hero section with typewriter effect, 3D floating shapes, and CTAs
+ * Features: GSAP animations, Three.js 3D elements, Firestore dynamic content
+ * Per hero_section.md specifications
  */
 
-import React, { useEffect, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
+import React, { useRef, Suspense, lazy } from 'react';
+import { useTheme } from '@/context/ThemeContext';
 import { useAboutData } from '@/lib/react-query';
-import { createSectionEntrance } from '@/lib/gsap';
-import { AnimatedBox, AnimatedSphere, CodeParticles } from '@/lib/three';
 import { TypewriterText } from '@/components/animations';
-import { Button } from '@/components/common';
-import { cn } from '@/lib/utils';
+import CTAButtons from '@/components/common/CTAButtons';
+import { useGsapScrollReveal, STAGGERS } from '@/hooks/animations';
+import type { CTAButton } from '@/components/common/CTAButtons';
+import ErrorFallback from '@/components/ErrorFallback';
+import { Loader } from '@/components/common/Loader';
 import type { BaseComponentProps } from '@/types';
+
+// Lazy-load heavy 3D components for performance
+const FloatingShapes = lazy(() => import('@/components/FloatingShapes'));
 
 interface HeroSectionProps extends BaseComponentProps {}
 
 /**
- * Hero Section with 3D background and dynamic content
+ * Hero Section - Full-screen introduction with 3D elements
  */
-export const HeroSection: React.FC<HeroSectionProps> = ({ className }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ className = '' }) => {
+  const { isDark } = useTheme() as { isDark: boolean };
   const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const textLayerRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const scrollHintRef = useRef<HTMLDivElement>(null);
   
-  const { data: aboutData, isLoading } = useAboutData();
-
-  // Section entrance animation
-  useEffect(() => {
-    if (!sectionRef.current || !contentRef.current) return;
-
-    const cleanup = createSectionEntrance(
-      sectionRef.current,
-      contentRef.current.children,
-      {
-        animation: 'fadeInUp',
-        stagger: 0.2,
-        duration: 0.8
-      }
+  // Fetch dynamic content from Firestore
+  const { data: aboutData, isLoading, error } = useAboutData();
+  
+  // Fallback content if Firestore fails
+  const fallbackIntro = "Hi, I'm Krish — I build experiences that blend logic with creativity.";
+  const introText = aboutData?.intro || fallbackIntro;
+  const role = aboutData?.role || 'Full-Stack Developer';
+  
+  // Extract glow words from intro (words to highlight)
+  const glowWords = {
+    'Krish': 'cyan',
+    'build': 'purple',
+    'experiences': 'cyan',
+    'logic': 'purple',
+    'creativity': 'cyan'
+  };
+  
+  // CTA buttons configuration
+  const ctaButtons: CTAButton[] = [
+    {
+      text: 'See My Work',
+      action: 'scroll',
+      scrollTarget: '#projects',
+      variant: 'primary',
+      size: 'lg',
+      ariaLabel: 'Scroll to projects section'
+    },
+    {
+      text: 'Contact Me',
+      action: 'scroll',
+      scrollTarget: '#contact',
+      variant: 'outline',
+      size: 'lg',
+      ariaLabel: 'Scroll to contact section'
+    }
+  ];
+  
+  // Scroll reveal animations for text layer
+  useGsapScrollReveal(textLayerRef, {
+    y: 60,
+    start: 'top 80%',
+    once: true
+  });
+  
+  // Staggered reveal for CTA buttons container
+  useGsapScrollReveal(ctaRef, {
+    stagger: STAGGERS.normal,
+    y: 40,
+    start: 'top 80%',
+    once: true,
+    animateChildren: true
+  });
+  
+  // Scroll hint animation (bounce arrow)
+  useGsapScrollReveal(scrollHintRef, {
+    y: 20,
+    start: 'top 80%',
+    once: true
+  });
+  
+  // Log warning if Firestore data fails
+  React.useEffect(() => {
+    if (error) {
+      console.warn('HeroSection: Failed to load data from Firestore, using fallback content');
+    }
+  }, [error]);
+  
+  // Handle error state
+  if (error && !aboutData) {
+    return (
+      <ErrorFallback 
+        error={error} 
+        section="Hero" 
+        onRetry={() => window.location.reload()} 
+      />
     );
-
-    return cleanup;
-  }, []);
-
+  }
+  
   return (
-    <section
+    <section 
       ref={sectionRef}
-      className={cn(
-        'relative min-h-screen flex items-center justify-center overflow-hidden',
-        'bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900',
-        className
-      )}
+      id="hero"
+      className={`
+        relative w-full h-screen min-h-[600px]
+        flex items-center justify-center
+        overflow-hidden
+        ${isDark ? 'bg-background-dark' : 'bg-background-light'}
+        ${className}
+      `}
+      aria-label="Hero section"
     >
-      {/* 3D Background */}
-      <div className="absolute inset-0">
-        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
-          <ambientLight intensity={0.2} />
-          <pointLight position={[10, 10, 10]} intensity={0.5} />
-          
-          {/* Floating shapes */}
-          <AnimatedBox
-            position={[-4, 2, -2]}
-            color="#00ffff"
-            wireframe
-            scale={0.8}
+      {/* Background gradient overlay */}
+      <div 
+        className={`
+          absolute inset-0 
+          ${isDark 
+            ? 'bg-gradient-to-br from-neon-cyan/5 via-transparent to-electric-purple/5' 
+            : 'bg-gradient-to-br from-electric-purple/5 via-transparent to-neon-cyan/5'
+          }
+        `}
+        aria-hidden="true"
+      />
+      
+      {/* 3D Visual Layer (background) */}
+      <div className="absolute inset-0 z-0 opacity-60">
+        <Suspense fallback={
+          <div className="flex items-center justify-center h-full">
+            <Loader variant="neon" size="md" />
+          </div>
+        }>
+          {/* FloatingShapes component already includes Canvas */}
+          <FloatingShapes 
+            shapes={[
+              { type: 'box', position: [-3, 2, 0], color: isDark ? '#00ffff' : '#9b59b6', scale: 1.2 },
+              { type: 'sphere', position: [4, -1, -2], color: isDark ? '#9b59b6' : '#00ffff', scale: 1.5 },
+              { type: 'pyramid', position: [-2, -3, 1], color: isDark ? '#00ffff' : '#9b59b6', scale: 1 },
+              { type: 'octahedron', position: [3, 3, -1], color: isDark ? '#9b59b6' : '#00ffff', scale: 0.8 }
+            ]}
+            showParticles={true}
           />
-          <AnimatedSphere
-            position={[4, -1, -3]}
-            color="#9b59b6"
-            scale={1.2}
-          />
-          <AnimatedBox
-            position={[2, 3, -4]}
-            color="#00ff88"
-            scale={0.6}
-          />
-          
-          {/* Code particles */}
-          <CodeParticles count={30} spread={15} />
-        </Canvas>
+        </Suspense>
       </div>
-
-      {/* Content */}
-      <div
-        ref={contentRef}
-        className="relative z-10 text-center max-w-4xl mx-auto px-6"
-      >
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 text-white">
-          {isLoading ? (
-            <span className="animate-pulse">Loading...</span>
-          ) : (
-            <TypewriterText
-              text={aboutData?.name || "Creative Developer"}
-              duration={2}
-              className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent"
+      
+      {/* Text Layer (foreground) */}
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+        <div 
+          ref={textLayerRef}
+          className="max-w-4xl mx-auto text-center lg:text-left"
+        >
+          {/* Main heading with typewriter effect */}
+          <h1 
+            className={`
+              text-4xl sm:text-5xl md:text-6xl lg:text-7xl 
+              font-bold mb-6
+              ${isDark ? 'text-text-dark' : 'text-text-light'}
+            `}
+          >
+            {isLoading ? (
+              <Loader variant="neon" size="sm" />
+            ) : (
+              <TypewriterText
+                text={introText}
+                glowColors={glowWords}
+                typingSpeed={40}
+                startDelay={0.5}
+                showCursor={true}
+                className="leading-tight"
+              />
+            )}
+          </h1>
+          
+          {/* Role subtitle */}
+          <p 
+            className={`
+              text-xl sm:text-2xl md:text-3xl mb-8
+              ${isDark ? 'text-text-dark/70' : 'text-text-light/70'}
+            `}
+          >
+            {role}
+          </p>
+          
+          {/* CTA Buttons */}
+          <div ref={ctaRef} className="mb-12">
+            <CTAButtons 
+              buttons={ctaButtons}
+              layout="horizontal"
+              gap="md"
+              showScrollHint={false}
             />
-          )}
-        </h1>
-
-        <h2 className="text-xl md:text-2xl font-medium mb-8 text-gray-300">
-          <TypewriterText
-            text={aboutData?.title || "Full-Stack Developer & 3D Enthusiast"}
-            duration={1.5}
-            delay={2.5}
-          />
-        </h2>
-
-        <p className="text-lg text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-          {aboutData?.description || "Crafting immersive digital experiences with modern web technologies, 3D graphics, and innovative design patterns."}
-        </p>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button
-            variant="neon"
-            size="lg"
-            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            View My Work
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Get In Touch
-          </Button>
+          </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-        <div className="animate-bounce">
-          <svg
-            className="w-6 h-6 text-white opacity-60"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+      
+      {/* Scroll Hint Arrow */}
+      <div 
+        ref={scrollHintRef}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
+      >
+        <div className="flex flex-col items-center animate-bounce">
+          <span 
+            className={`
+              text-sm font-medium mb-2
+              ${isDark ? 'text-text-dark/70' : 'text-text-light/70'}
+            `}
           >
-            <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
+            Scroll to explore
+          </span>
+          <div 
+            className={`
+              w-6 h-6 border-r-2 border-b-2 transform rotate-45
+              ${isDark ? 'border-neon-cyan' : 'border-electric-purple'}
+              animate-pulse
+            `}
+            aria-hidden="true"
+          />
         </div>
       </div>
     </section>

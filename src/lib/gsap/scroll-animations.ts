@@ -1,13 +1,19 @@
 /**
- * ScrollTrigger Animation Patterns
+ * Enhanced ScrollTrigger Animation Patterns
  * 
  * Reusable scroll-based animation patterns for sections and components
  * Handles responsive scroll triggers with accessibility considerations
+ * Updated to integrate with new GSAP core system
  */
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { prefersReducedMotion, ANIMATION_CONFIG, createAnimationContext } from './core';
+import { 
+  prefersReducedMotion, 
+  ANIMATION_CONFIG, 
+  createGsapContext,
+  getAnimationDuration
+} from './core';
 import type { ScrollTriggerConfig } from '@/types';
 
 /**
@@ -47,7 +53,7 @@ export const createSectionEntrance = (
   const {
     animation = 'fadeInUp',
     stagger = 0,
-    duration = ANIMATION_CONFIG.durations.normal,
+    duration = getAnimationDuration(ANIMATION_CONFIG.durations.entrance),
     scrollConfig = {},
     onComplete
   } = options;
@@ -68,17 +74,17 @@ export const createSectionEntrance = (
     },
     scaleIn: {
       from: { opacity: 0, scale: 0.8 },
-      to: { opacity: 1, scale: 1, duration, ease: ANIMATION_CONFIG.eases.bounce }
+      to: { opacity: 1, scale: 1, duration, ease: ANIMATION_CONFIG.eases.pop }
     },
     rotateIn: {
       from: { opacity: 0, rotation: 180, scale: 0 },
-      to: { opacity: 1, rotation: 0, scale: 1, duration, ease: ANIMATION_CONFIG.eases.bounce }
+      to: { opacity: 1, rotation: 0, scale: 1, duration, ease: ANIMATION_CONFIG.eases.pop }
     }
   };
 
   const animConfig = animations[animation];
 
-  return createAnimationContext(() => {
+  return createGsapContext(() => {
     // Set initial state
     gsap.set(targets, animConfig.from);
 
@@ -126,7 +132,7 @@ export const createReversibleSection = (
     enterAnimation = 'fadeInUp',
     leaveAnimation = 'fadeOut',
     stagger = 0,
-    duration = ANIMATION_CONFIG.durations.normal,
+    duration = getAnimationDuration(ANIMATION_CONFIG.durations.entrance),
     scrollConfig = {},
     onEnter,
     onLeave
@@ -135,7 +141,7 @@ export const createReversibleSection = (
   const enterConfigs = {
     fadeIn: { opacity: 1, duration, ease: ANIMATION_CONFIG.eases.smooth },
     fadeInUp: { opacity: 1, y: 0, duration, ease: ANIMATION_CONFIG.eases.smooth },
-    scaleIn: { opacity: 1, scale: 1, duration, ease: ANIMATION_CONFIG.eases.bounce }
+    scaleIn: { opacity: 1, scale: 1, duration, ease: ANIMATION_CONFIG.eases.pop }
   };
 
   const leaveConfigs = {
@@ -144,7 +150,7 @@ export const createReversibleSection = (
     scaleOut: { opacity: 0, scale: 0.8, duration: duration * 0.6, ease: ANIMATION_CONFIG.eases.smooth }
   };
 
-  return createAnimationContext(() => {
+  return createGsapContext(() => {
     // Set initial hidden state
     gsap.set(targets, { opacity: 0, y: 30, scale: 0.9 });
 
@@ -200,7 +206,7 @@ export const createParallaxScroll = (
     return () => {};
   }
 
-  return createAnimationContext(() => {
+  return createGsapContext(() => {
     ScrollTrigger.create({
       trigger,
       start: 'top bottom',
@@ -239,11 +245,11 @@ export const createSkillsGalaxyAnimation = (
 
   const {
     staggerAmount = 1.2,
-    duration = 0.8,
+    duration = getAnimationDuration(ANIMATION_CONFIG.durations.entrance),
     onComplete
   } = options;
 
-  return createAnimationContext(() => {
+  return createGsapContext(() => {
     // Set initial states
     gsap.set(skillNodes, {
       opacity: 0,
@@ -267,7 +273,7 @@ export const createSkillsGalaxyAnimation = (
             from: 'center',
             ease: ANIMATION_CONFIG.eases.smooth
           },
-          ease: ANIMATION_CONFIG.eases.bounce,
+          ease: ANIMATION_CONFIG.eases.pop,
           onComplete
         });
       },
@@ -293,7 +299,7 @@ export const createSkillsGalaxyAnimation = (
             amount: staggerAmount * 0.6,
             from: 'center'
           },
-          ease: ANIMATION_CONFIG.eases.bounce
+          ease: ANIMATION_CONFIG.eases.pop
         });
       },
       onLeaveBack: () => {
@@ -329,7 +335,7 @@ export const createTimelineAnimation = (
     return () => {};
   }
 
-  return createAnimationContext(() => {
+  return createGsapContext(() => {
     // Set initial states
     gsap.set(items, { opacity: 0, x: -50, scale: 0.8 });
     gsap.set(progressLine, { scaleY: 0, transformOrigin: 'top center' });
@@ -342,7 +348,7 @@ export const createTimelineAnimation = (
       onEnter: () => {
         gsap.to(progressLine, {
           scaleY: 1,
-          duration: 1,
+          duration: getAnimationDuration(ANIMATION_CONFIG.durations.timeline),
           ease: ANIMATION_CONFIG.eases.sharp
         });
       }
@@ -359,10 +365,149 @@ export const createTimelineAnimation = (
             opacity: 1,
             x: 0,
             scale: 1,
-            duration: ANIMATION_CONFIG.durations.slow,
+            duration: getAnimationDuration(ANIMATION_CONFIG.durations.scene),
             delay: index * ANIMATION_CONFIG.staggers.normal,
-            ease: ANIMATION_CONFIG.eases.bounce
+            ease: ANIMATION_CONFIG.eases.pop
           });
+        }
+      });
+    });
+  });
+};
+
+/**
+ * Create batched scroll animations for multiple similar elements
+ * Optimized for performance with many elements
+ */
+export const createBatchScrollAnimation = (
+  elements: Element[] | NodeList,
+  options: {
+    animation?: 'fadeIn' | 'slideUp' | 'scaleIn';
+    stagger?: number;
+    batchSize?: number;
+    trigger?: {
+      start?: string;
+      end?: string;
+    };
+  } = {}
+): (() => void) => {
+  if (prefersReducedMotion()) {
+    gsap.set(elements, { opacity: 1, scale: 1, y: 0 });
+    return () => {};
+  }
+
+  const {
+    animation = 'fadeIn',
+    stagger = 0.1,
+    batchSize = 3,
+    trigger = {}
+  } = options;
+
+  const animationConfigs = {
+    fadeIn: {
+      from: { opacity: 0 },
+      to: { opacity: 1 }
+    },
+    slideUp: {
+      from: { opacity: 0, y: 50 },
+      to: { opacity: 1, y: 0 }
+    },
+    scaleIn: {
+      from: { opacity: 0, scale: 0.8 },
+      to: { opacity: 1, scale: 1 }
+    }
+  };
+
+  const config = animationConfigs[animation];
+
+  return createGsapContext(() => {
+    gsap.set(elements, config.from);
+
+    ScrollTrigger.batch(elements as gsap.DOMTarget, {
+      batchMax: batchSize,
+      start: trigger.start || 'top 90%',
+      end: trigger.end || 'bottom 10%',
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          ...config.to,
+          duration: getAnimationDuration(ANIMATION_CONFIG.durations.entrance),
+          stagger,
+          ease: ANIMATION_CONFIG.eases.smooth,
+          overwrite: 'auto'
+        });
+      },
+      onLeave: (batch) => {
+        gsap.to(batch, {
+          ...config.from,
+          duration: getAnimationDuration(ANIMATION_CONFIG.durations.fast),
+          stagger: stagger * 0.5,
+          ease: ANIMATION_CONFIG.eases.smooth
+        });
+      },
+      onEnterBack: (batch) => {
+        gsap.to(batch, {
+          ...config.to,
+          duration: getAnimationDuration(ANIMATION_CONFIG.durations.fast),
+          stagger: stagger * 0.8,
+          ease: ANIMATION_CONFIG.eases.smooth
+        });
+      }
+    });
+  });
+};
+
+/**
+ * Create smooth section transitions
+ * For seamless page flow between sections
+ */
+export const createSectionTransition = (
+  sections: string[] | Element[],
+  options: {
+    overlap?: number;
+    fadeIntensity?: number;
+    scaleEffect?: boolean;
+  } = {}
+): (() => void) => {
+  if (prefersReducedMotion()) {
+    return () => {};
+  }
+
+  const {
+    overlap = 0.2,
+    fadeIntensity = 0.7,
+    scaleEffect = true
+  } = options;
+
+  return createGsapContext(() => {
+    sections.forEach((section, index) => {
+      if (index === sections.length - 1) return; // Skip last section
+
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'bottom bottom',
+        end: `+=${window.innerHeight * overlap}`,
+        scrub: 1,
+        onUpdate: (self) => {
+          const progress = self.progress;
+          const nextSection = sections[index + 1];
+
+          // Fade effect
+          gsap.set(section, { 
+            opacity: 1 - (progress * fadeIntensity) 
+          });
+          
+          if (nextSection) {
+            gsap.set(nextSection, { 
+              opacity: progress * fadeIntensity 
+            });
+
+            // Optional scale effect
+            if (scaleEffect) {
+              gsap.set(nextSection, { 
+                scale: 0.95 + (progress * 0.05) 
+              });
+            }
+          }
         }
       });
     });

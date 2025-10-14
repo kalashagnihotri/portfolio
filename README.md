@@ -23,23 +23,30 @@ A modern, dynamic portfolio website built with React, Firebase, and TailwindCSS 
 ```
 src/
 ├── components/         # Reusable UI components
-│   ├── Button.jsx     # Theme-aware button with variants
-│   ├── Card.jsx       # Flexible card component  
-│   ├── Loader.jsx     # Animated loading states
-│   ├── Layout.jsx     # Main layout wrapper
-│   └── ThemeToggle.jsx # Theme switching component
+│   ├── common/        # Base components (Button, Card, Loader, etc.)
+│   ├── sections/      # Page sections (Hero, About, Skills, etc.)
+│   └── animations/    # Complex animation components
 ├── context/           # React context providers
 │   └── ThemeContext.jsx # Theme state management
-├── firebase/          # Firebase configuration
-│   ├── config.js      # Firebase initialization
-│   └── services.js    # Firestore utility functions
+├── lib/               # Core utilities and abstractions
+│   ├── firebase/      # Firebase config and queries
+│   ├── gsap/          # GSAP animation utilities
+│   ├── react-query/   # Data fetching hooks
+│   ├── three/         # Three.js 3D utilities
+│   └── utils/         # Shared helper functions
 ├── hooks/             # Custom React hooks
-│   └── useFetchCollection.js # Firebase data fetching
-├── sections/          # Page sections (Hero, About, etc.)
-├── utils/             # Utility functions and constants
-├── assets/            # Static assets
-└── App.jsx            # Main application component
+│   └── animations/    # 🆕 Modular GSAP animation hooks
+│       ├── useGsapScrollReveal.ts   # Scroll-triggered reveals
+│       ├── useGsapHoverEffects.ts   # Interactive hover effects
+│       ├── useGsapTimeline.ts       # Simplified timelines
+│       ├── useGsapParallax.ts       # Parallax effects
+│       ├── useGsapThemeReactivity.ts # Theme transitions
+│       └── README.md  # Full animation system docs
+├── types/             # TypeScript type definitions
+└── App.tsx            # Main application component
 ```
+
+See [`src/hooks/animations/README.md`](src/hooks/animations/README.md) for full animation system documentation.
 
 ## 🔥 Firebase Setup
 
@@ -57,9 +64,32 @@ VITE_FIREBASE_APP_ID=your_app_id
 VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
 ```
 
+## 🌱 Database Seeding (NEW!)
+
+**Quickly populate your Firestore database with sample data:**
+
+### Quick Start (3 Steps)
+1. **Customize**: Edit `scripts/seedData.ts` with your information
+2. **Start**: Run `npm run dev`
+3. **Seed**: Visit `http://localhost:5173/seed` and click "Seed All Collections"
+
+### What Gets Seeded
+- 👤 **1 aboutMe** - Bio, interests, values, social links
+- 💡 **14 skills** - Technical skills with proficiency levels
+- 🚀 **4 projects** - Portfolio projects with details
+- 💼 **4 experience** - Work history and achievements
+- 📧 **1 contact** - Contact info and availability
+
+**Total: 24 documents** ready to power your portfolio!
+
+### Documentation
+- **Quick Guide**: [SEEDING_GUIDE.md](SEEDING_GUIDE.md) ⭐ Start here!
+- **Checklist**: [SEEDING_CHECKLIST.md](SEEDING_CHECKLIST.md)
+- **Detailed Docs**: [scripts/README.md](scripts/README.md)
+
 ## 📊 Firestore Collections
 
-Create these collections in your Firestore database:
+Collections are automatically created when you seed:
 
 - **aboutMe**: Personal information and bio
 - **skills**: Technical skills and proficiencies  
@@ -95,6 +125,17 @@ npm run preview
 - [x] Loading states and error handling
 - [x] Utility functions and constants
 
+### ✅ Animation System (Modular Hooks)
+- [x] **useGsapScrollReveal**: Scroll-triggered entrance animations with stagger
+- [x] **useGsapHoverEffects**: Interactive hover effects (scale, glow, tilt, pulse)
+- [x] **useGsapTimeline**: Simplified timeline creation with auto-cleanup
+- [x] **useGsapParallax**: Scroll and cursor-based parallax effects
+- [x] **useGsapThemeReactivity**: Smooth theme color transitions
+- [x] **Utilities**: Mouse tracking, reduced motion detection, SSR-safe hooks
+- [x] **Centralized Config**: Consistent durations, easings, staggers, scroll presets
+- [x] **Full TypeScript**: Type-safe configurations and return values
+- [x] **Accessibility**: Auto-respects `prefers-reduced-motion` preference
+
 ### ✅ Hero Section Complete
 - [x] **TypewriterText**: Animated text with neon glow effects on key words
 - [x] **FloatingShapes**: 3D geometric shapes with React Three Fiber
@@ -112,6 +153,45 @@ npm run preview
 - **Accessibility**: Focus management and ARIA attributes
 
 ## 🎨 Component Usage Examples
+
+### Animation Hooks (New System)
+
+```tsx
+import { 
+  useGsapScrollReveal, 
+  useGsapHoverEffects, 
+  useGsapParallax 
+} from '@/hooks/animations';
+
+function MySection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardRefs = useRef<HTMLDivElement[]>([]);
+  
+  // Scroll-triggered fade-in
+  useGsapScrollReveal(sectionRef, {
+    targets: () => cardRefs.current,
+    animation: 'fadeInUp',
+    stagger: 0.12,
+    once: true
+  });
+  
+  // Hover effects
+  useGsapHoverEffects(cardRefs, {
+    scale: 1.05,
+    glow: { color: '#00ffff', blur: 20 }
+  });
+  
+  // Parallax
+  useGsapParallax(backgroundRef, {
+    mode: 'scroll',
+    speed: 0.5
+  });
+  
+  return <section ref={sectionRef}>...</section>;
+}
+```
+
+See [`src/hooks/animations/README.md`](src/hooks/animations/README.md) for full API documentation.
 
 ### Button Component
 ```jsx

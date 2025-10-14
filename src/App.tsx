@@ -1,110 +1,126 @@
 /**
  * Main Application Component
  * 
- * Root component showcasing the refactored architecture
- * Demonstrates production-grade patterns with TypeScript and modular design
+ * Complete portfolio with comprehensive scroll-triggered animations
+ * Features all sections with GSAP animations, dynamic Firestore content, and responsive design
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { QueryProvider } from './components/providers/QueryProvider';
-import { Button, Card, Loader } from './components/common';
-import { HeroSection } from './components/sections';
-import { SkillsSection } from './components/sections/SkillsSection';
+import { 
+  HeroSection, 
+  AboutSection,
+  TechStack,
+  ProjectsSection, 
+  ExperienceSection, 
+  ContactSection 
+} from './components/sections';
+
+// Register GSAP plugins
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Demo component showing new architecture
- */
-const ArchitectureDemo: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 p-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <h1 className="text-4xl font-bold text-center text-white mb-12">
-          🚀 Portfolio Architecture Refactored
-        </h1>
-
-        {/* Component demos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card variant="neon" padding="lg">
-            <h3 className="text-xl font-semibold text-cyan-400 mb-4">
-              New Architecture Features
-            </h3>
-            <ul className="space-y-2 text-gray-300">
-              <li>✅ TypeScript throughout</li>
-              <li>✅ Modular /lib structure</li>
-              <li>✅ React Query integration</li>
-              <li>✅ GSAP animations extracted</li>
-              <li>✅ Three.js components</li>
-              <li>✅ Firebase query optimization</li>
-            </ul>
-          </Card>
-
-          <Card variant="glass" padding="lg">
-            <h3 className="text-xl font-semibold text-purple-400 mb-4">
-              Component Library
-            </h3>
-            <div className="space-y-3">
-              <Button variant="neon" fullWidth>
-                Neon Button
-              </Button>
-              <Button variant="outline" fullWidth>
-                Outline Button
-              </Button>
-              <div className="flex justify-center py-4">
-                <Loader variant="neon" size="md" />
-              </div>
-            </div>
-          </Card>
-        </div>
-
-        {/* Performance metrics */}
-        <Card variant="bordered" padding="lg">
-          <h3 className="text-xl font-semibold text-white mb-6 text-center">
-            Architecture Benefits
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div>
-              <div className="text-2xl font-bold text-green-400">95%</div>
-              <div className="text-gray-400">Type Safety</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold text-blue-400">80%</div>
-              <div className="text-gray-400">Code Reusability</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold text-purple-400">90%</div>
-              <div className="text-gray-400">Maintainability</div>
-            </div>
-          </div>
-        </Card>
-
-        {/* Next steps */}
-        <div className="text-center">
-          <p className="text-gray-400 mb-4">
-            The architecture is now modular, scalable, and production-ready!
-          </p>
-          <Button 
-            variant="primary" 
-            size="lg"
-            onClick={() => window.scrollTo(0, document.body.scrollHeight)}
-          >
-            Explore Components Below
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-/**
- * Main App component with provider hierarchy
+ * Main App component with comprehensive scroll animations
  */
 const App: React.FC = () => {
+  // Initialize global GSAP settings for smooth scroll animations
+  useEffect(() => {
+    // Configure ScrollTrigger defaults
+    ScrollTrigger.defaults({
+      scroller: window,
+      start: "top 80%",
+      end: "bottom 20%",
+      toggleActions: "play none none reverse"
+    });
+
+    // Handle resize events to refresh ScrollTrigger calculations
+    const handleResize = () => {
+      ScrollTrigger.refresh();
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    // Set up smooth scrolling behavior
+    gsap.config({
+      force3D: true,
+      nullTargetWarn: false
+    });
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      ScrollTrigger.killAll();
+    };
+  }, []);
+
+  // Initialize scroll progress indicator animation
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const scrollProgress = document.getElementById('scroll-progress');
+      if (scrollProgress) {
+        const scrollTop = window.scrollY;
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercentage = scrollTop / documentHeight;
+        
+        gsap.set(scrollProgress, {
+          scaleX: Math.min(Math.max(scrollPercentage, 0), 1),
+          transformOrigin: "left center"
+        });
+      }
+    };
+
+    // Initialize with current scroll position
+    updateScrollProgress();
+
+    // Update on scroll with throttling for performance
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateScrollProgress();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   return (
     <QueryProvider>
-      <div className="min-h-screen">
-        <ArchitectureDemo />
-        <HeroSection className="min-h-screen" />
-        <SkillsSection />
+      <div className="min-h-screen bg-gray-900 text-white overflow-x-hidden selection:bg-cyan-400/20 selection:text-cyan-300">
+        
+        {/* Scroll progress indicator */}
+        <div 
+          id="scroll-progress"
+          className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 transform origin-left scale-x-0 z-50"
+        />
+
+        {/* Main Portfolio Sections with Scroll Animations */}
+        <main className="relative">
+          <HeroSection className="min-h-screen" />
+          <AboutSection />
+          <TechStack />
+          <ProjectsSection />
+          <ExperienceSection />
+          <ContactSection />
+        </main>
+
+        {/* Development indicator */}
+        {process.env.NODE_ENV === 'development' && (
+          <div className="fixed bottom-4 right-4 bg-black/80 backdrop-blur-sm rounded-lg p-3 text-xs font-mono z-50 hidden lg:block">
+            <div className="text-cyan-400">🎭 Scroll Animations Active</div>
+            <div className="text-gray-400">GSAP ScrollTrigger: ✓</div>
+            <div className="text-gray-400">6 Sections: ✓</div>
+            <div className="text-purple-400">3D Skills Network: ✓</div>
+          </div>
+        )}
       </div>
     </QueryProvider>
   );

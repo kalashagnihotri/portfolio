@@ -1,167 +1,434 @@
 /**
- * GSAP Animation Utilities
+ * GSAP Animation Core System
  * 
- * Core utilities and configurations for GSAP animations
- * Provides consistent animation patterns and performance optimizations
+ * Comprehensive animation utilities following animation.md and detailed_animations.md specifications
+ * Provides consistent patterns, performance optimization, and accessibility compliance
  */
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+import { TextPlugin } from 'gsap/TextPlugin';
 
 // Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, TextPlugin);
 
 /**
- * Default animation configurations
+ * Animation configuration following detailed specs
  */
 export const ANIMATION_CONFIG = {
+  // Duration standards from detailed_animations.md
   durations: {
-    fast: 0.3,
-    normal: 0.6,
-    slow: 1.0,
-    verySlow: 1.5
+    micro: 0.15,      // Micro hover interactions
+    fast: 0.3,        // Quick transitions
+    text: 0.6,        // Text fade/slide-in
+    entrance: 1.0,    // Section entrance
+    scene: 1.5,       // Scene transition
+    typewriter: 0.03, // Character reveal stagger
+    orbit: 8.0,       // Orbital motion cycle
+    glow: 3.0,        // Glow pulse cycle
+    timeline: 1.2,    // Timeline drawing
+    draw: 0.6         // SVG path drawing
   },
+  
+  // Easing standards
   eases: {
-    smooth: 'power2.out',
-    bounce: 'back.out(1.7)',
+    entrance: 'power3.out',      // For entrance animations
+    transition: 'power2.inOut',   // For transitions
+    pop: 'back.out(1.7)',        // For small pops/bounces
+    smooth: 'sine.inOut',         // For ambient loops
     elastic: 'elastic.out(1, 0.3)',
     sharp: 'power3.inOut',
-    gentle: 'sine.inOut'
+    linear: 'none'                // For continuous motion
   },
+  
+  // Stagger amounts
   staggers: {
-    fast: 0.1,
-    normal: 0.2,
-    slow: 0.3
+    fast: 0.08,       // Fast stagger between elements
+    normal: 0.12,     // Normal stagger
+    slow: 0.2,        // Slow stagger
+    text: 0.03        // Text character stagger
+  },
+  
+  // Parallax ratios from specs
+  parallax: {
+    background: 0.5,  // Background moves at 0.5× scroll
+    midLayer: 0.8,    // Mid-layer at 0.8×
+    front: 1.0        // Front at 1×
+  },
+  
+  // Responsive breakpoints
+  breakpoints: {
+    mobile: 768,
+    tablet: 1024,
+    desktop: 1200
   }
 } as const;
 
 /**
  * Check if user prefers reduced motion
- * @returns {boolean} True if reduced motion is preferred
  */
 export const prefersReducedMotion = (): boolean => {
+  if (typeof window === 'undefined') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
 
 /**
- * Create a GSAP context with automatic cleanup
- * @param callback - Function containing GSAP animations
- * @param scope - Element scope for the context
- * @returns Cleanup function
+ * Get animation duration adjusted for accessibility
  */
-export const createAnimationContext = (
-  callback: () => void,
-  scope?: Element | React.RefObject<Element>
+export const getAnimationDuration = (duration: number): number => {
+  return prefersReducedMotion() ? Math.min(duration, 0.2) : duration;
+};
+
+/**
+ * Get current screen size category
+ */
+export const getScreenSize = (): 'mobile' | 'tablet' | 'desktop' => {
+  if (typeof window === 'undefined') return 'desktop';
+  
+  const width = window.innerWidth;
+  if (width < ANIMATION_CONFIG.breakpoints.mobile) return 'mobile';
+  if (width < ANIMATION_CONFIG.breakpoints.tablet) return 'tablet';
+  return 'desktop';
+};
+
+/**
+ * Create GSAP context with proper cleanup and performance optimization
+ */
+export const createGsapContext = (
+  callback: (ctx: gsap.Context) => void,
+  scope?: Element | string
 ): (() => void) => {
   const ctx = gsap.context(callback, scope);
+  
+  // Return cleanup function
   return () => ctx.revert();
 };
 
 /**
- * Refresh ScrollTrigger instances
- * Call this when dynamic content changes layout
- */
-export const refreshScrollTrigger = (): void => {
-  ScrollTrigger.refresh();
-};
-
-/**
- * Kill all ScrollTrigger instances for cleanup
- */
-export const killAllScrollTriggers = (): void => {
-  ScrollTrigger.killAll();
-};
-
-/**
- * Set responsive duration based on screen size
- * @param baseDuration - Base animation duration
- * @returns Adjusted duration for current viewport
- */
-export const getResponsiveDuration = (baseDuration: number): number => {
-  const isMobile = window.innerWidth < 768;
-  return isMobile ? baseDuration * 0.8 : baseDuration;
-};
-
-/**
- * Common animation presets
+ * Animation presets following the specifications
  */
 export const ANIMATION_PRESETS = {
+  // Basic fade animations
   fadeIn: {
     from: { opacity: 0 },
-    to: { opacity: 1, duration: ANIMATION_CONFIG.durations.normal, ease: ANIMATION_CONFIG.eases.smooth }
+    to: { opacity: 1, duration: getAnimationDuration(ANIMATION_CONFIG.durations.text), ease: ANIMATION_CONFIG.eases.smooth }
   },
-  fadeInUp: {
-    from: { opacity: 0, y: 30 },
-    to: { opacity: 1, y: 0, duration: ANIMATION_CONFIG.durations.normal, ease: ANIMATION_CONFIG.eases.smooth }
+  
+  // Slide animations
+  slideInUp: {
+    from: { opacity: 0, y: 50 },
+    to: { opacity: 1, y: 0, duration: getAnimationDuration(ANIMATION_CONFIG.durations.text), ease: ANIMATION_CONFIG.eases.entrance }
   },
-  fadeInDown: {
-    from: { opacity: 0, y: -30 },
-    to: { opacity: 1, y: 0, duration: ANIMATION_CONFIG.durations.normal, ease: ANIMATION_CONFIG.eases.smooth }
+  
+  slideInDown: {
+    from: { opacity: 0, y: -50 },
+    to: { opacity: 1, y: 0, duration: getAnimationDuration(ANIMATION_CONFIG.durations.text), ease: ANIMATION_CONFIG.eases.entrance }
   },
-  fadeInLeft: {
-    from: { opacity: 0, x: -30 },
-    to: { opacity: 1, x: 0, duration: ANIMATION_CONFIG.durations.normal, ease: ANIMATION_CONFIG.eases.smooth }
+  
+  slideInLeft: {
+    from: { opacity: 0, x: -50 },
+    to: { opacity: 1, x: 0, duration: getAnimationDuration(ANIMATION_CONFIG.durations.text), ease: ANIMATION_CONFIG.eases.entrance }
   },
-  fadeInRight: {
-    from: { opacity: 0, x: 30 },
-    to: { opacity: 1, x: 0, duration: ANIMATION_CONFIG.durations.normal, ease: ANIMATION_CONFIG.eases.smooth }
+  
+  slideInRight: {
+    from: { opacity: 0, x: 50 },
+    to: { opacity: 1, x: 0, duration: getAnimationDuration(ANIMATION_CONFIG.durations.text), ease: ANIMATION_CONFIG.eases.entrance }
   },
+  
+  // Scale animations
   scaleIn: {
     from: { opacity: 0, scale: 0.8 },
-    to: { opacity: 1, scale: 1, duration: ANIMATION_CONFIG.durations.normal, ease: ANIMATION_CONFIG.eases.bounce }
+    to: { opacity: 1, scale: 1, duration: getAnimationDuration(ANIMATION_CONFIG.durations.text), ease: ANIMATION_CONFIG.eases.pop }
   },
-  rotateIn: {
-    from: { opacity: 0, rotation: 180, scale: 0 },
-    to: { opacity: 1, rotation: 0, scale: 1, duration: ANIMATION_CONFIG.durations.slow, ease: ANIMATION_CONFIG.eases.bounce }
+  
+  // Complex entrance animations
+  bounceIn: {
+    from: { opacity: 0, scale: 0.3, rotation: -180 },
+    to: { opacity: 1, scale: 1, rotation: 0, duration: getAnimationDuration(ANIMATION_CONFIG.durations.entrance), ease: ANIMATION_CONFIG.eases.pop }
   },
-  slideInUp: {
+  
+  // Reveal animations for text
+  textReveal: {
     from: { y: '100%', opacity: 0 },
-    to: { y: '0%', opacity: 1, duration: ANIMATION_CONFIG.durations.normal, ease: ANIMATION_CONFIG.eases.smooth }
+    to: { y: '0%', opacity: 1, duration: getAnimationDuration(ANIMATION_CONFIG.durations.text), ease: ANIMATION_CONFIG.eases.entrance }
   }
 } as const;
 
 /**
- * Apply animation preset to element(s)
- * @param elements - Target element(s)
- * @param preset - Animation preset name
- * @param options - Additional GSAP options
+ * Stagger animation utility
  */
-export const applyPreset = (
+export const createStaggerAnimation = (
   elements: gsap.TweenTarget,
-  preset: keyof typeof ANIMATION_PRESETS,
-  options: gsap.TweenVars = {}
-): gsap.core.Tween => {
-  const presetConfig = ANIMATION_PRESETS[preset];
-  
-  // Set initial state
-  gsap.set(elements, presetConfig.from);
-  
-  // Animate to target state
-  return gsap.to(elements, { ...presetConfig.to, ...options });
-};
-
-/**
- * Create staggered animation with preset
- * @param elements - Target elements array
- * @param preset - Animation preset name
- * @param staggerAmount - Total stagger duration
- * @param options - Additional GSAP options
- */
-export const applyStaggeredPreset = (
-  elements: gsap.TweenTarget[],
-  preset: keyof typeof ANIMATION_PRESETS,
+  animation: keyof typeof ANIMATION_PRESETS,
   staggerAmount: number = ANIMATION_CONFIG.staggers.normal,
   options: gsap.TweenVars = {}
-): gsap.core.Tween => {
-  const presetConfig = ANIMATION_PRESETS[preset];
+) => {
+  const preset = ANIMATION_PRESETS[animation];
   
-  // Set initial state for all elements
-  gsap.set(elements, presetConfig.from);
+  gsap.set(elements, preset.from);
   
-  // Animate with stagger
   return gsap.to(elements, {
-    ...presetConfig.to,
-    stagger: staggerAmount,
+    ...preset.to,
+    stagger: getAnimationDuration(staggerAmount),
     ...options
   });
 };
+
+/**
+ * ScrollTrigger animation utility
+ */
+export const createScrollAnimation = (
+  trigger: gsap.DOMTarget,
+  elements: gsap.TweenTarget,
+  animation: keyof typeof ANIMATION_PRESETS,
+  options: ScrollTrigger.Vars = {}
+) => {
+  const preset = ANIMATION_PRESETS[animation];
+  
+  gsap.set(elements, preset.from);
+  
+  return ScrollTrigger.create({
+    trigger,
+    start: 'top 80%',
+    end: 'bottom 20%',
+    animation: gsap.to(elements, preset.to),
+    toggleActions: 'play none none reverse',
+    ...options
+  });
+};
+
+/**
+ * Intersection Observer for performance optimization
+ */
+export const createIntersectionObserver = (
+  callback: (entry: IntersectionObserverEntry) => void,
+  options: IntersectionObserverInit = {}
+): IntersectionObserver => {
+  const defaultOptions: IntersectionObserverInit = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -10% 0px',
+    ...options
+  };
+  
+  return new IntersectionObserver((entries) => {
+    entries.forEach(callback);
+  }, defaultOptions);
+};
+
+/**
+ * Pause animations when element is not visible
+ */
+export const pauseOffscreenAnimations = (
+  element: Element,
+  timeline: gsap.core.Timeline
+): (() => void) => {
+  const observer = createIntersectionObserver((entry) => {
+    if (entry.isIntersecting) {
+      timeline.play();
+    } else {
+      timeline.pause();
+    }
+  });
+  
+  observer.observe(element);
+  
+  return () => observer.disconnect();
+};
+
+/**
+ * Mouse proximity effect utility
+ */
+export const createProximityEffect = (
+  elements: NodeList | Element[],
+  maxDistance: number = 100,
+  maxScale: number = 1.4
+) => {
+  let mouseX = 0;
+  let mouseY = 0;
+  
+  const updateMousePosition = (e: MouseEvent) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  };
+  
+  const updateElements = () => {
+    elements.forEach((element) => {
+      if (element instanceof Element) {
+        const rect = element.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        const distance = Math.sqrt(
+          Math.pow(mouseX - centerX, 2) + Math.pow(mouseY - centerY, 2)
+        );
+        
+        const scale = distance < maxDistance 
+          ? 1 + (maxScale - 1) * (1 - distance / maxDistance)
+          : 1;
+          
+        gsap.to(element, {
+          scale,
+          duration: getAnimationDuration(ANIMATION_CONFIG.durations.fast),
+          ease: ANIMATION_CONFIG.eases.smooth
+        });
+      }
+    });
+  };
+  
+  window.addEventListener('mousemove', updateMousePosition);
+  
+  const rafId = setInterval(updateElements, 16); // ~60fps
+  
+  return () => {
+    window.removeEventListener('mousemove', updateMousePosition);
+    clearInterval(rafId);
+  };
+};
+
+/**
+ * Typewriter effect utility
+ */
+export const createTypewriterEffect = (
+  element: Element,
+  text: string,
+  glowWords: string[] = [],
+  options: {
+    speed?: number;
+    cursor?: boolean;
+    onComplete?: () => void;
+  } = {}
+) => {
+  const { speed = ANIMATION_CONFIG.durations.typewriter, cursor = true, onComplete } = options;
+  
+  const timeline = gsap.timeline();
+  
+  // Split text into characters
+  const chars = text.split('');
+  const container = element as HTMLElement;
+  container.innerHTML = '';
+  
+  // Create character elements
+  const charElements: HTMLElement[] = [];
+  chars.forEach((char) => {
+    const span = document.createElement('span');
+    span.textContent = char === ' ' ? '\u00A0' : char; // Non-breaking space
+    span.style.opacity = '0';
+    container.appendChild(span);
+    charElements.push(span);
+  });
+  
+  // Add cursor if enabled
+  let cursorElement: HTMLElement | null = null;
+  if (cursor) {
+    cursorElement = document.createElement('span');
+    cursorElement.textContent = '|';
+    cursorElement.className = 'animate-pulse';
+    container.appendChild(cursorElement);
+  }
+  
+  // Animate characters
+  timeline.to(charElements, {
+    opacity: 1,
+    duration: getAnimationDuration(speed),
+    stagger: getAnimationDuration(speed),
+    ease: ANIMATION_CONFIG.eases.entrance,
+    onComplete: () => {
+      // Add glow effect to special words
+      glowWords.forEach(word => {
+        const wordRegex = new RegExp(word, 'gi');
+        let match;
+        while ((match = wordRegex.exec(text)) !== null) {
+          const startIndex = match.index;
+          const endIndex = startIndex + word.length - 1;
+          
+          for (let i = startIndex; i <= endIndex; i++) {
+            if (charElements[i]) {
+              charElements[i].classList.add('text-cyan-400', 'animate-pulse');
+            }
+          }
+        }
+      });
+      
+      // Remove cursor and call completion callback
+      if (cursorElement) {
+        gsap.to(cursorElement, { opacity: 0, duration: 0.3 });
+      }
+      onComplete?.();
+    }
+  });
+  
+  return timeline;
+};
+
+/**
+ * Orbital motion utility for floating elements
+ */
+export const createOrbitalMotion = (
+  elements: Element[],
+  centerX: number,
+  centerY: number,
+  radius: number,
+  duration: number = ANIMATION_CONFIG.durations.orbit
+) => {
+  const timeline = gsap.timeline({ repeat: -1 });
+  
+  elements.forEach((element, i) => {
+    const angle = (i / elements.length) * Math.PI * 2;
+    const startX = centerX + Math.cos(angle) * radius;
+    const startY = centerY + Math.sin(angle) * radius;
+    
+    gsap.set(element, { x: startX, y: startY });
+    
+    timeline.to(element, {
+      rotation: 360,
+      duration: getAnimationDuration(duration),
+      ease: ANIMATION_CONFIG.eases.linear,
+      transformOrigin: `${-Math.cos(angle) * radius}px ${-Math.sin(angle) * radius}px`
+    }, 0);
+  });
+  
+  return timeline;
+};
+
+/**
+ * SVG path drawing animation
+ */
+export const animateSVGPath = (
+  path: SVGPathElement,
+  duration: number = ANIMATION_CONFIG.durations.draw,
+  ease: string = ANIMATION_CONFIG.eases.entrance
+) => {
+  const length = path.getTotalLength();
+  
+  gsap.set(path, {
+    strokeDasharray: length,
+    strokeDashoffset: length
+  });
+  
+  return gsap.to(path, {
+    strokeDashoffset: 0,
+    duration: getAnimationDuration(duration),
+    ease
+  });
+};
+
+/**
+ * Cleanup all GSAP animations and ScrollTriggers
+ */
+export const cleanupAnimations = () => {
+  ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+  gsap.globalTimeline.clear();
+};
+
+// Set GSAP defaults for performance
+gsap.defaults({
+  ease: ANIMATION_CONFIG.eases.entrance,
+  duration: ANIMATION_CONFIG.durations.text
+});
+
+// Configure ScrollTrigger for better performance
+ScrollTrigger.config({
+  autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load',
+  ignoreMobileResize: true
+});

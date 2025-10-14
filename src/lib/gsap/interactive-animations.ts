@@ -27,7 +27,7 @@ export const createHoverScale = (
     scale = 1.1,
     duration = ANIMATION_CONFIG.durations.fast,
     glowColor = '#00ffff',
-    ease = ANIMATION_CONFIG.eases.bounce
+    ease = ANIMATION_CONFIG.eases.pop
   } = options;
 
   if (prefersReducedMotion()) {
@@ -126,7 +126,7 @@ export const createSkillNodeHover = (
       scale,
       rotation,
       duration,
-      ease: ANIMATION_CONFIG.eases.bounce,
+      ease: ANIMATION_CONFIG.eases.pop,
       filter: `drop-shadow(0 0 ${glowIntensity}px currentColor)`
     });
   };
@@ -160,7 +160,7 @@ export const createCardFlip = (
 ) => {
   const {
     direction = 'y',
-    duration = ANIMATION_CONFIG.durations.normal,
+    duration = ANIMATION_CONFIG.durations.entrance,
     ease = ANIMATION_CONFIG.eases.sharp,
     onMidpoint
   } = options;
@@ -204,7 +204,7 @@ export const createFloatingAnimation = (
   const {
     amplitude = 10,
     duration = 3,
-    ease = ANIMATION_CONFIG.eases.gentle,
+    ease = ANIMATION_CONFIG.eases.smooth,
     delay = 0
   } = options;
 
